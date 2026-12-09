@@ -9,9 +9,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.07.00">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.07.00">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.07.00">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.07.02">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.07.02">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.07.02">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -702,6 +702,7 @@ html[data-theme=dark] #gnGate input[type=text],html[data-theme=dark] #gnGate inp
 @keyframes gnDrop{0%{transform:translateY(-16px)}55%{transform:translateY(2px)}100%{transform:translateY(0)}}
 #pickPin.gnpin,#mkCenterPin.gnpin{transform:none!important;width:0!important;height:0!important;filter:none!important;z-index:430}
 #mkCenterPin.gnpin:before,#mkCenterPin.gnpin span{display:none!important}
+.gnpin-m{pointer-events:auto}.gnpin-m svg{pointer-events:auto;cursor:grab}
 </style>
 <script>
 /* v22: promise-based confirm dialog (replaces native confirm: no site title, Persian buttons) */
@@ -721,9 +722,9 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.07.00" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.07.02" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
- <div id="startupVer">نسخه ۱.۰۷.۰۰</div>
+ <div id="startupVer">نسخه ۱.۰۷.۰۲</div>
 </div>
 
 <div id="map"></div><div id="cross"></div><div id="mkCenterPin" class="gnpin" aria-hidden="true"><svg viewBox="0 0 44 60" aria-hidden="true"><circle cx="22" cy="19" r="17" fill="#5b5ff5" stroke="#fff" stroke-width="2.5"/><circle cx="22" cy="19" r="6.5" fill="#fff"/><rect x="20.8" y="36" width="2.4" height="22" rx="1.2" fill="#3b3f63"/></svg><i></i></div>
@@ -1162,7 +1163,7 @@ return new Promise(function(r){res=r})}})();
 .tpRow .nwb{flex:none;white-space:nowrap}
 .tpLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:6px 0}.tpLegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:4px;vertical-align:-1px}
 .nwnum{background:#ffd600!important;border:2px solid #212121!important;color:#000!important;font-weight:800;border-radius:50%;padding:0 6px!important;box-shadow:none!important}.nwnum:before{display:none!important}
-/* ===== v1.07.00: بازخورد لمس — برجستگی/تورفتگی و تغییر رنگ هنگام کلیک روی همه‌ی دکمه‌ها ===== */
+/* ===== v1.07.02: بازخورد لمس — برجستگی/تورفتگی و تغییر رنگ هنگام کلیک روی همه‌ی دکمه‌ها ===== */
 button,.tile,.btn,[role=button],summary,.leaflet-bar a,.leaflet-control a{-webkit-tap-highlight-color:rgba(32,150,120,.25);touch-action:manipulation;transition:transform .09s ease,box-shadow .09s ease,filter .09s ease,background-color .09s ease}
 button:not(:disabled):not(.pr-off),.tile,.btn,[role=button],summary,.leaflet-bar a{box-shadow:0 1px 2px rgba(0,0,0,.12)}
 button:not(:disabled):active,.tile:active,.btn:active,[role=button]:active,summary:active,.leaflet-bar a:active,.pressing{transform:scale(.95)!important;filter:brightness(.86) saturate(1.15);box-shadow:inset 0 3px 7px rgba(0,0,0,.28)!important}
@@ -2584,17 +2585,19 @@ function editForm(L_,f){
  Object.keys(p).filter(k=>!isImg(p[k])&&!UKEYS.includes(k)&&(p[k]===null||typeof p[k]!=='object')).forEach(k=>{
   const r=document.createElement('div');r.style.margin='6px 0';
   r.innerHTML=`<div style="font-size:12px;color:#1f6f5c;font-weight:700">${esc(k)}</div>`;
-  const i=document.createElement('input');i.type='text';i.value=p[k]==null?'':p[k];i.style.cssText=css;r.appendChild(i);d.appendChild(r);inputs.push([k,i])});
+  const sp=mkColSpec(L_,k),i=mkBuildInput(sp,p[k]==null?'':p[k]);r.firstChild.insertAdjacentHTML('beforeend',' <small style="color:#7a8a83;font-weight:400">('+mkTypeName(sp)+')</small>');r.appendChild(i.el);d.appendChild(r);inputs.push([k,i])});
  const nk=document.createElement('input'),nv=document.createElement('input');
  nk.placeholder='ستون جدید: نام';nv.placeholder='مقدار';nk.style.cssText=css+';margin-top:6px';nv.style.cssText=css+';margin-top:4px';
- d.appendChild(nk);d.appendChild(nv);
+ const nt=mkTypeSel();d.appendChild(nk);d.appendChild(nt);d.appendChild(nv);nt.onchange=()=>mkDateBind(nv,nt.value==='date');
  const mk=(t,c,fn)=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.style.cssText='margin:8px 4px 0 0';b.onclick=fn;d.appendChild(b)};
  mk('ذخیره','',async()=>{
   if(!L_.user&&!L_._ok&&!await dlg('تغییرات فقط روی نسخه ذخیره‌شده داخل برنامه اعمال می‌شود و فایل اصلی تغییر نمی‌کند. ثبت شود؟'))return;
   if(nk.value.trim()&&UKEYS.includes(nk.value.trim()))return toast('این نام برای فیلدهای ثبت موقعیت کاربر رزرو است و قابل ویرایش نیست');
   const fx=await userFix(true);if(!fx)return;L_._ok=true;
-  inputs.forEach(([k,i])=>{const o=p[k];let v=i.value;if(typeof o==='number'&&v.trim()!==''&&!isNaN(+v))v=+v;p[k]=v});
-  if(nk.value.trim())p[nk.value.trim()]=nv.value;
+  if(nk.value.trim()){const x=mkNewColVal(nt.value,nv.value);if(x.err)return toast(x.err,4500)}
+   for(const [k,i] of inputs){const er=i.chk?i.chk():'';if(er)return toast('«'+k+'»: '+er,4500)}
+   inputs.forEach(([k,i])=>{const o=p[k];let v=i.get?i.get():i.value;if((typeof o==='number'||(i.sp&&i.sp.num))&&String(v).trim()!==''&&isNum(faDig(v)))v=numOf(faDig(v));p[k]=v});
+  if(nk.value.trim())p[nk.value.trim()]=mkNewColVal(nt.value,nv.value).v;
   applyStamp(f,fx,'ویرایش');
   editingF.delete(f);rebuild(L_);if(atr){map.closePopup();toast('تغییرات در «'+L_.name+'» ذخیره شد')}else{reopen(L_,f);toast('تغییرات ذخیره شد')}});
  mk('لغو','g',()=>{editingF.delete(f);if(atr)map.closePopup();else reopen(L_,f)});
@@ -2613,9 +2616,9 @@ function editModal(L_,f){
   const r=document.createElement('label');r.className='emF';
   r.innerHTML='<span class="emK"><span>'+esc(k)+'</span><button type="button" class="emDel" title="حذف این ستون از لایه" aria-label="حذف ستون '+esc(k)+'">🗑 حذف ستون</button></span>';
   const v=p[k]==null?'':String(p[k]);
-  const i=document.createElement(v.length>60||v.indexOf('\n')>=0?'textarea':'input');
-  if(i.tagName==='INPUT')i.type='text';else i.rows=3;
-  i.value=v;r.appendChild(i);bd.appendChild(r);const ent=[k,i];inputs.push(ent);
+   let i;if(v.length>60||v.indexOf('\n')>=0){i=document.createElement('textarea');i.rows=3;i.value=v;i.get=()=>i.value;i.chk=()=>'';r.appendChild(i)}
+   else{const sp=mkColSpec(L_,k);i=mkBuildInput(sp,v);r.querySelector('.emK>span').insertAdjacentHTML('beforeend',' <small style="color:#7a8a83;font-weight:400">('+mkTypeName(sp)+')</small>');r.appendChild(i.el)}
+   bd.appendChild(r);const ent=[k,i];inputs.push(ent);
   r.querySelector('.emDel').onclick=async e=>{e.preventDefault();e.stopPropagation();
    const fs_=(L_.geo&&L_.geo.features)||[f],n=fs_.filter(x=>x.properties&&Object.prototype.hasOwnProperty.call(x.properties,k)).length;
    bg._busy=1;let yes=false;try{yes=await dlg('ستون «'+k+'» از همه‌ی عوارض لایه‌ی «'+L_.name+'» ('+n+' عارضه) حذف شود؟\nاین کار قابل بازگشت نیست.')}finally{setTimeout(()=>{bg._busy=0},50)}
@@ -2624,8 +2627,8 @@ function editModal(L_,f){
    const ix=inputs.indexOf(ent);if(ix>=0)inputs.splice(ix,1);r.remove();rebuild(L_);toast('ستون «'+k+'» حذف شد')}});
  if(!keys.length){const e=document.createElement('div');e.className='emE';e.textContent='این عارضه هنوز مشخصاتی ندارد. می‌توانید ستون جدید اضافه کنید.';bd.appendChild(e)}
  const nw=document.createElement('div');nw.className='emN';nw.innerHTML='<div class="emT">افزودن ستون جدید (اختیاری)</div>';
- const nk=document.createElement('input'),nv=document.createElement('input');nk.placeholder='نام ستون';nv.placeholder='مقدار';
- nw.appendChild(nk);nw.appendChild(nv);bd.appendChild(nw);
+ const nk=document.createElement('input'),nv=document.createElement('input'),nt=mkTypeSel();nk.placeholder='نام ستون';nv.placeholder='مقدار';
+ nw.appendChild(nk);nw.appendChild(nt);nw.appendChild(nv);bd.appendChild(nw);nt.onchange=()=>mkDateBind(nv,nt.value==='date');
  const ft=document.createElement('div');ft.id='emFt';bx.appendChild(ft);
  const close=()=>{bg.remove();document.removeEventListener('keydown',onKey)};
  const onKey=e=>{if(e.key==='Escape'&&!bg._busy&&!document.getElementById('dlgBg')?.classList.contains('show'))close()};
@@ -2638,8 +2641,10 @@ function editModal(L_,f){
   if(!L_.user&&!L_._ok&&!await dlg('تغییرات فقط روی نسخه ذخیره‌شده داخل برنامه اعمال می‌شود و فایل اصلی تغییر نمی‌کند. ثبت شود؟'))return;
   if(nk.value.trim()&&UKEYS.includes(nk.value.trim()))return toast('این نام برای فیلدهای ثبت موقعیت کاربر رزرو است و قابل ویرایش نیست');
   const fx=await userFix(true);if(!fx)return;L_._ok=true;
-  inputs.forEach(([k,i])=>{const o=p[k];let v=i.value;if(typeof o==='number'&&v.trim()!==''&&!isNaN(+v))v=+v;p[k]=v});
-  if(nk.value.trim())p[nk.value.trim()]=nv.value;
+  if(nk.value.trim()){const x=mkNewColVal(nt.value,nv.value);if(x.err)return toast(x.err,4500)}
+   for(const [k,i] of inputs){const er=i.chk?i.chk():'';if(er)return toast('«'+k+'»: '+er,4500)}
+   inputs.forEach(([k,i])=>{const o=p[k];let v=i.get?i.get():i.value;if((typeof o==='number'||(i.sp&&i.sp.num))&&String(v).trim()!==''&&isNum(faDig(v)))v=numOf(faDig(v));p[k]=v});
+  if(nk.value.trim())p[nk.value.trim()]=mkNewColVal(nt.value,nv.value).v;
   applyStamp(f,fx,'ویرایش');rebuild(L_);close();reopen(L_,f);toast('تغییرات ذخیره شد')};
  bx.addEventListener('keydown',e=>{e.stopPropagation()});
  document.addEventListener('keydown',onKey);
@@ -3607,7 +3612,9 @@ function idDraw(skipMk){
  if(idm.tool==='point'){
   if(P[0]){
    if(isFinite(r)&&r>0)L.circle(P[0],{radius:r,color:col,weight:2,dashArray:'6 6',fillColor:col,fillOpacity:.1,interactive:false}).addTo(idm.grp);
-   if(!idm.mk){idm.mk=L.marker(P[0],{draggable:true,icon:L.divIcon({className:'',html:'<div class="tgt"></div>',iconSize:[28,28],iconAnchor:[14,14]})}).addTo(map);
+   if(!idm.mk){idm.mk=L.marker(P[0],{draggable:true,icon:L.divIcon({className:'',html:'<div class="gnpin gnpin-m">'+GN_PIN+'</div>',iconSize:[1,1],iconAnchor:[0,0]})}).addTo(map);
+     {const pin=()=>idm.mk&&idm.mk.getElement()&&idm.mk.getElement().querySelector('.gnpin'),drop=q=>{if(q){q.classList.remove('lift');q.classList.add('drop');setTimeout(()=>q.classList.remove('drop'),450)}};
+      setTimeout(()=>drop(pin()),0);idm.mk.on('dragstart',()=>{const q=pin();if(q){q.classList.remove('drop');q.classList.add('lift')}});idm.mk.on('dragend',()=>drop(pin()))}
     idm.mk.on('drag',e=>{idm.pts[0]=e.target.getLatLng();idDraw(true)})}
    else if(!skipMk)idm.mk.setLatLng(P[0])}
   else if(idm.mk){map.removeLayer(idm.mk);idm.mk=null}}
@@ -4013,18 +4020,120 @@ const mkEligible=kind=>layers.filter(l=>!l.res&&!l.virt&&!l.name.endsWith(ADD_SU
 function mkTgtLayer(){const e=$('mkTgt');if(!e||!e.value)return null;return layers.find(l=>String(l.id)===e.value)||null}
 const mkAddedOf=T=>layers.find(l=>l.name===T.name+ADD_SUF);
 const mkAllFeats=T=>{const A=mkAddedOf(T);return(T.geo.features||[]).concat(A?A.geo.features:[])};
+/* ---- v1.07.02: تشخیص نوع و گروه‌بندی مقدارهای هر ستون (حداکثر ۲۰ مقدار) + ورودی تایپ‌دار برای فرم نشانگر و ویرایش ---- */
+const GN_PIN='<svg viewBox="0 0 44 60" aria-hidden="true"><circle cx="22" cy="19" r="17" fill="#5b5ff5" stroke="#fff" stroke-width="2.5"/><circle cx="22" cy="19" r="6.5" fill="#fff"/><rect x="20.8" y="36" width="2.4" height="22" rx="1.2" fill="#3b3f63"/></svg><i></i>';
+const MK_IDLIKE=/(^|[_\s-])(id|uid|code|no|num|number|seq)$|^(id|code)(?![a-z])|شماره|کد|ردیف/i;
+const MK_DATE_RX=/^\d{3,4}[-\/.]\d{1,2}[-\/.]\d{1,2}/;
+const mkProfCache=new Map();
+function mkProfiles(L_){
+ const feats=(L_.geo&&L_.geo.features)||[],key=feats.length+'|'+(feats[0]&&feats[0].properties?Object.keys(feats[0].properties).length:0),c=mkProfCache.get(L_.id);
+ if(c&&c.key===key)return c.p;
+ const P={};
+ for(const f of feats){const pr=f.properties;if(!pr)continue;
+  for(const k in pr){const v=pr[k];if(v==null||v===''||typeof v==='object')continue;const s=String(v).trim();if(s==='')continue;
+   let q=P[k];if(!q)q=P[k]={n:0,m:new Map(),num:true,int:true,date:true,pat:true,len:0,mx:0,over:false};
+   q.n++;q.len+=s.length;
+   if(q.m.size<=60||q.m.has(s))q.m.set(s,(q.m.get(s)||0)+1);else q.over=true;
+   if(q.num){const z=faDig(s);if(!isNum(z))q.num=false;else if(!/^-?\d+$/.test(z))q.int=false;else{const n=+z;if(n>q.mx)q.mx=n}}
+   if(q.date&&!MK_DATE_RX.test(faDig(s)))q.date=false;
+   if(q.pat&&!/^[A-Za-z0-9_]+-\d+$/.test(s))q.pat=false}}
+ mkProfCache.set(L_.id,{key,p:P});return P}
+/* مشخصات یک ستون: نوع (عدد/صحیح/تاریخ/متن) و فهرست مقدارهای پیش‌فرض (از QML یا از گروه‌بندی داده‌ها) */
+function mkColSpec(L_,k){
+ const cfg=((L_.schema&&L_.schema.f)||{})[k]||{},q=mkProfiles(L_)[k]||{n:0,m:new Map(),num:false,int:false,date:false,over:false,len:0};
+ let opts=cfg.opts||null;const fixed=!!opts;
+ const num=!opts&&q.n>0&&q.num,int=num&&q.int,date=!opts&&!num&&q.n>0&&q.date;
+ const uniq=!q.over&&q.m.size===q.n;
+ if(!opts&&q.n>0&&!q.over&&q.m.size<=20&&(q.len/q.n)<=40&&!(uniq&&q.n>20)&&!MK_IDLIKE.test(k))opts=[...q.m.entries()].sort((a,b)=>b[1]-a[1]).map(([v])=>({l:v,v}));
+ if(!opts&&/^DD_/i.test(k)&&q.n>0)opts=[...q.m.keys()].sort().slice(0,60).map(v=>({l:v,v}));
+ return{k,label:cfg.alias||k,num,int,date,opts,fixed,def:cfg.def,q}}
+const mkTypeName=f=>(f.num?(f.int?'عدد صحیح':'عدد'):f.date?'تاریخ':'متن')+(f.opts&&f.opts.length?' — فهرست':'');
+function mkErr(sp,v){v=String(v==null?'':v).trim();if(v==='')return'';const z=faDig(v);
+ if(sp.num){if(!isNum(z))return'باید عدد باشد';if(sp.int&&!/^-?\d+$/.test(z))return'باید عدد صحیح باشد'}
+ else if(sp.date&&!MK_DATE_RX.test(z))return'تاریخ را مثل 2026-01-31 یا 1405/11/10 وارد کنید';
+ return''}
+function mkBuildInput(sp,val){
+ const css='width:100%;padding:8px;border:1px solid #cfd9d3;border-radius:8px;font:inherit;direction:rtl;box-sizing:border-box';
+ const w=document.createElement('div'),inp=document.createElement('input'),hint=document.createElement('div');
+ inp.type='text';inp.style.cssText=css;if(sp.num)inp.inputMode=sp.int?'numeric':'decimal';if(sp.date)mkDateBind(inp,true,mkDateFmt(sp));
+ hint.style.cssText='font-size:11px;color:#c0392b';let sel=null;
+ const o={el:w,sp,get:()=>sel&&sel.value!=='__new__'?sel.value:inp.value,focus:()=>(sel||inp).focus()};
+ o.chk=()=>mkErr(sp,o.get());
+ const sv=val==null?'':String(val);
+ if(sp.opts&&sp.opts.length){
+  sel=document.createElement('select');sel.style.cssText=css;
+  sel.innerHTML='<option value="">— انتخاب —</option>'+sp.opts.map(x=>'<option value="'+esc(x.v)+'">'+esc(x.l)+'</option>').join('')+(sp.fixed?'':'<option value="__new__">➕ مقدار جدید…</option>');
+  if(sp.opts.some(x=>String(x.v)===sv))sel.value=sv;
+  else if(sv!==''){if(sp.fixed){sel.insertAdjacentHTML('beforeend','<option value="'+esc(sv)+'">'+esc(sv)+'</option>');sel.value=sv}else{sel.value='__new__';inp.value=sv}}
+  inp.placeholder='مقدار جدید ('+(sp.num?'عدد':sp.date?'تاریخ':'متن')+')';inp.style.marginTop='4px';
+  const sync=()=>{inp.style.display=sel.value==='__new__'?'':'none';hint.textContent=''};
+  sel.onchange=()=>{sync();if(sel.value==='__new__')inp.focus()};sync();w.appendChild(sel);w.appendChild(inp)}
+ else{inp.value=sv;w.appendChild(inp)}
+ inp.oninput=()=>{hint.textContent=mkErr(sp,inp.value)};w.appendChild(hint);return o}
+/* ---- تقویم شمسی (بدون کتابخانه‌ی بیرونی) برای ستون‌های تاریخ ---- */
+function mkG2J(gy,gm,gd){const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];const gy2=gm>2?gy+1:gy;let days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd+gdm[gm-1];
+ let jy=-1595+33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}
+ const jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30),jd=1+(days<186?days%31:(days-186)%30);return[jy,jm,jd]}
+function mkJ2G(jy,jm,jd){jy+=1595;let days=-355668+365*jy+Math.floor(jy/33)*8+Math.floor(((jy%33)+3)/4)+jd+(jm<7?(jm-1)*31:((jm-7)*30)+186);
+ let gy=400*Math.floor(days/146097);days%=146097;if(days>36524){gy+=100*Math.floor(--days/36524);days%=36524;if(days>=365)days++}
+ gy+=4*Math.floor(days/1461);days%=1461;if(days>365){gy+=Math.floor((days-1)/365);days=(days-1)%365}
+ let gd=days+1;const sal=[0,31,((gy%4===0&&gy%100!==0)||gy%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];let gm;for(gm=0;gm<13&&gd>sal[gm];gm++)gd-=sal[gm];return[gy,gm,gd]}
+function mkJDim(jy,jm){if(jm<=6)return 31;if(jm<=11)return 30;const g=mkJ2G(jy,12,30),b=mkG2J(g[0],g[1],g[2]);return(b[0]===jy&&b[1]===12&&b[2]===30)?30:29}
+const MK_JM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const mkFaN=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+/* قالب ستون: تقویم (شمسی/میلادی)، جداکننده و صفر پشت ماه/روز از روی مقدارهای موجود */
+function mkDateFmt(sp){const s=sp&&sp.q&&sp.q.m&&sp.q.m.size?faDig([...sp.q.m.keys()][0]):'';const m=/^(\d{3,4})([-\/.])(\d{1,2})[-\/.](\d{1,2})/.exec(s);
+ if(!m)return{cal:'j',sep:'/',pad:true};return{cal:+m[1]<1700?'j':'g',sep:m[2],pad:m[3].length===2}}
+function mkDateBind(inp,on,fmt){
+ if(on){inp.readOnly=true;inp.inputMode='none';inp.placeholder='📅 انتخاب تاریخ شمسی';inp.style.cursor='pointer';inp.onclick=()=>mkDatePick(inp,fmt||{cal:'j',sep:'/',pad:true})}
+ else{inp.readOnly=false;inp.inputMode='';inp.placeholder='مقدار';inp.style.cursor='';inp.onclick=null}}
+function mkDatePick(inp,fmt){
+ const old=document.getElementById('gnDp');if(old)old.remove();
+ const now=new Date(),td=mkG2J(now.getFullYear(),now.getMonth()+1,now.getDate());
+ let cur=null;{const m=/^(\d{3,4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(faDig(inp.value||''));if(m){let y=+m[1],mo=+m[2],d=+m[3];cur=y<1700?[y,mo,d]:mkG2J(y,mo,d)}}
+ let vy=(cur||td)[0],vm=(cur||td)[1];
+ const bg=document.createElement('div');bg.id='gnDp';bg.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px;direction:rtl';
+ const bx=document.createElement('div');bx.style.cssText='background:#fff;border-radius:14px;padding:12px;width:100%;max-width:330px;box-shadow:0 10px 40px #0006;font-size:14px';
+ bg.appendChild(bx);
+ const out=(y,m,d)=>{let a=[y,m,d];if(fmt.cal==='g')a=mkJ2G(y,m,d);const p=x=>fmt.pad?String(x).padStart(2,'0'):String(x);return a[0]+fmt.sep+p(a[1])+fmt.sep+p(a[2])};
+ const btn=(t,fn,st)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;b.style.cssText='border:1px solid #cfd9d3;background:#f3f7f5;border-radius:8px;padding:7px 10px;font:inherit;cursor:pointer;'+(st||'');return b};
+ const close=()=>bg.remove();
+ const pick=(y,m,d)=>{inp.value=out(y,m,d);inp.dispatchEvent(new Event('input',{bubbles:true}));close()};
+ function draw(){bx.innerHTML='';
+  const hd=document.createElement('div');hd.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px';
+  const nav=(dy,dm)=>()=>{vm+=dm;if(vm>12){vm=1;vy++}if(vm<1){vm=12;vy--}vy+=dy;draw()};
+  hd.appendChild(btn('›',nav(0,-1)));const t=document.createElement('b');t.textContent=MK_JM[vm-1]+' '+mkFaN(vy);t.style.cssText='flex:1;text-align:center';hd.appendChild(btn('«',nav(-1,0),'padding:7px 8px'));hd.appendChild(t);hd.appendChild(btn('»',nav(1,0),'padding:7px 8px'));hd.appendChild(btn('‹',nav(0,1)));bx.appendChild(hd);
+  const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center';
+  ['ش','ی','د','س','چ','پ','ج'].forEach((w,i)=>{const c=document.createElement('div');c.textContent=w;c.style.cssText='font-size:12px;color:'+(i===6?'#c0392b':'#7a8a83');g.appendChild(c)});
+  const gg=mkJ2G(vy,vm,1),off=(new Date(gg[0],gg[1]-1,gg[2]).getDay()+1)%7,n=mkJDim(vy,vm);
+  for(let i=0;i<off;i++)g.appendChild(document.createElement('div'));
+  for(let d=1;d<=n;d++){const isSel=cur&&cur[0]===vy&&cur[1]===vm&&cur[2]===d,isTd=td[0]===vy&&td[1]===vm&&td[2]===d;
+   const c=btn(mkFaN(d),()=>pick(vy,vm,d),'padding:8px 0;'+(isSel?'background:#1a73e8;color:#fff;border-color:#1a73e8;':isTd?'border-color:#1a73e8;':'')+((off+d-1)%7===6?'color:'+(isSel?'#fff':'#c0392b')+';':''));g.appendChild(c)}
+  bx.appendChild(g);
+  const ft=document.createElement('div');ft.style.cssText='display:flex;gap:6px;margin-top:10px';
+  ft.appendChild(btn('امروز',()=>pick(td[0],td[1],td[2]),'flex:1'));ft.appendChild(btn('پاک کردن',()=>{inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));close()},'flex:1'));ft.appendChild(btn('بستن',close,'flex:1'));bx.appendChild(ft)}
+ bg.addEventListener('click',e=>{if(e.target===bg)close()});draw();document.body.appendChild(bg)}
+function mkTypeSel(){const s=document.createElement('select');s.innerHTML='<option value="text">نوع: متن</option><option value="num">نوع: عدد</option><option value="date">نوع: تاریخ</option>';s.style.cssText='width:100%;padding:8px;border:1px solid #cfd9d3;border-radius:8px;font:inherit;direction:rtl;margin-top:4px';return s}
+function mkNewColVal(t,v){const s=String(v==null?'':v).trim();if(s==='')return{v:''};
+ if(t==='num'){const z=faDig(s);return isNum(z)?{v:numOf(z)}:{err:'مقدار ستون جدید باید عدد باشد'}}
+ if(t==='date')return MK_DATE_RX.test(faDig(s))?{v:s}:{err:'تاریخ ستون جدید را مثل 2026-01-31 یا 1405/11/10 وارد کنید'};
+ return{v:s}}
 function mkSchemaOf(L_){
- const cfg=(L_.schema&&L_.schema.f)||{},feats=L_.geo.features||[],keys=[],seen=new Set();
+ const cfg=(L_.schema&&L_.schema.f)||{},feats=L_.geo.features||[],keys=[],seen=new Set(),P=mkProfiles(L_);
  feats.slice(0,500).forEach(f=>Object.keys(f.properties||{}).forEach(k=>{if(!seen.has(k)){seen.add(k);keys.push(k)}}));
  Object.keys(cfg).forEach(k=>{if(!seen.has(k)){seen.add(k);keys.push(k)}});
+ const pre=idPrefix();
  return keys.filter(k=>!UKEYS.includes(k)&&k!=='عکس'&&k!=='کد دستگاه'&&!/^_/.test(k)).map(k=>{
-  const c=cfg[k]||{};let auto=c.auto||'',req=!!c.req,opts=c.opts||null;
+  const c=cfg[k]||{},sp=mkColSpec(L_,k);let auto=c.auto||'',req=!!c.req,def=sp.def;
   if(!auto)for(const[r,a] of MK_AUTO_RX)if(r.test(k)){auto=a;break}
   if(/^R_/i.test(k))req=true;
-  if(!opts&&/^DD_/i.test(k)){const s=new Set();for(const f of feats){const v=(f.properties||{})[k];if(v!=null&&String(v).trim()!==''){s.add(String(v));if(s.size>=60)break}}opts=[...s].sort().map(v=>({l:v,v}))}
-  let num=false;if(!opts){let n=0,ok=true;for(const f of feats.slice(0,300)){const v=(f.properties||{})[k];if(v==null||v==='')continue;n++;if(!isNum(v)){ok=false;break}}num=ok&&n>0}
-  return{k,label:c.alias||k,auto,req:req&&!auto,opts,def:c.def,num}})}
-let mkFlds=[],mkSchKey='';
+  /* تشخیص شماره‌ی خودکار از روی داده: ستون یکتا با نام شبیه شناسه و مقدارهای «پیشوند-عدد» یا عدد صحیح → مقدار بعدی پیشنهاد می‌شود (قابل ویرایش) */
+  const q=P[k];
+  if(!auto&&!c.opts&&!(def!=null)&&MK_IDLIKE.test(k)&&q&&q.n>0&&!q.over&&q.m.size===q.n){
+   if(q.pat)def=idFmt(pre,seqNext(feats,k,pre,L_.name+'|'+pre+'|'+k));
+   else if(q.num&&q.int)def=String(q.mx+1)}
+  return Object.assign({},sp,{auto,req:req&&!auto,def})})}
+let mkFlds=[],mkSchKey='',mkIn={};
 function mkAutoPreview(T){const el=$('mkAutoLine');if(!el)return;
  const pre=idPrefix(),parts=[];
  for(const f of mkFlds){if(!f.auto)continue;let v;
@@ -4034,16 +4143,19 @@ function mkAutoPreview(T){const el=$('mkAutoLine');if(!el)return;
  if(!mkFlds.some(f=>f.auto==='id'))parts.unshift('کد: <b dir="ltr">'+idFmt(pre,seqNext(mkAllFeats(T),'کد',pre,T.name+'|'+pre+'|کد'))+'</b>');
  el.innerHTML='⚙ خودکار — '+parts.join(' ، ')}
 function mkSchemaRender(T){
- const fl=mkSchemaOf(T);mkFlds=fl;
- const row=(f,i)=>{const lab=esc(f.label)+(f.req?' <b style="color:#c0392b">*</b>':'');let w;
-  if(f.opts)w='<select data-i="'+i+'" style="direction:rtl"><option value="">— انتخاب —</option>'+f.opts.map(o=>'<option value="'+esc(o.v)+'"'+(f.def!=null&&String(f.def)===String(o.v)?' selected':'')+'>'+esc(o.l)+'</option>').join('')+'</select>';
-  else w='<input data-i="'+i+'" type="text"'+(f.num?' inputmode="decimal"':'')+' style="direction:rtl" value="'+(f.def!=null?esc(f.def):'')+'">';
-  return'<div class="row"><label style="flex:1;font-size:13px">'+lab+w+'</label></div>'};
- const req=fl.map((f,i)=>f.auto||!f.req?'':row(f,i)).join(''),optN=fl.filter(f=>!f.auto&&!f.req).length,opt=fl.map((f,i)=>f.auto||f.req?'':row(f,i)).join('');
- $('mkSchema').innerHTML='<div class="sjh">اطلاعات «'+esc(T.name)+'»</div><div id="mkAutoLine" style="font-size:12px;color:#555;margin:4px 0"></div>'+req
-  +(optN?'<details'+(req?'':' open')+'><summary style="font-size:13px;margin:6px 0">ستون‌های اختیاری ('+optN+')</summary>'+opt+'</details>':'')
-  +(!fl.length?'<div style="font-size:12px;color:#b9770e">این لایه ستونی ندارد؛ فقط هندسه، کد و کد دستگاه ثبت می‌شود.</div>':'');
+ const fl=mkSchemaOf(T);mkFlds=fl;mkIn={};const box=$('mkSchema');box.innerHTML='';
+ const hd=document.createElement('div');hd.className='sjh';hd.textContent='اطلاعات «'+T.name+'»';box.appendChild(hd);
+ const al=document.createElement('div');al.id='mkAutoLine';al.style.cssText='font-size:12px;color:#555;margin:4px 0';box.appendChild(al);
+ const rowEl=(f,i)=>{const r=document.createElement('div');r.className='row';const lb=document.createElement('label');lb.style.cssText='flex:1;font-size:13px';
+  lb.innerHTML=esc(f.label)+(f.req?' <b style="color:#c0392b">*</b>':'')+' <small style="color:#7a8a83">('+mkTypeName(f)+')</small>';
+  const b=mkBuildInput(f,f.def);mkIn[i]=b;lb.appendChild(b.el);r.appendChild(lb);return r};
+ const reqs=[],opts=[];fl.forEach((f,i)=>{if(!f.auto)(f.req?reqs:opts).push([f,i])});
+ reqs.forEach(([f,i])=>box.appendChild(rowEl(f,i)));
+ if(opts.length){const d=document.createElement('details');if(!reqs.length)d.open=true;d.innerHTML='<summary style="font-size:13px;margin:6px 0">ستون‌های اختیاری ('+opts.length+')</summary>';opts.forEach(([f,i])=>d.appendChild(rowEl(f,i)));box.appendChild(d)}
+ if(!fl.length){const e=document.createElement('div');e.style.cssText='font-size:12px;color:#b9770e';e.textContent='این لایه ستونی ندارد؛ فقط هندسه، کد و کد دستگاه ثبت می‌شود.';box.appendChild(e)}
  mkAutoPreview(T)}
+{const rb=rebuild;rebuild=function(L_){try{if(L_)mkProfCache.delete(L_.id)}catch(e){}return rb.apply(this,arguments)}}
+
 function mkTgtSync(){const free=$('mkFree'),box=$('mkSchema');if(!free||!box)return;const T=mkTgtLayer();
  free.hidden=!!T;box.hidden=!T;
  const w=$('mkWho');if(w)w.textContent=wkRec()?('ثبت‌کننده: '+wkRec()+' | کد دستگاه: '+devCode()):('⚠ نام ثبت‌کننده در تنظیمات خالی است؛ کد دستگاه '+devCode()+' جایگزین می‌شود');
@@ -4059,10 +4171,11 @@ async function mkSaveTarget(kind,lat,lon){
  if(kind==='pg'&&pg.pts.length<3)return toast('حداقل ۳ رأس لازم است');
  const fl=mkFlds.length||!mkSchemaOf(T).length?mkFlds:mkSchemaOf(T),props={};
  for(let i=0;i<fl.length;i++){const f=fl[i];if(f.auto)continue;
-  const el=document.querySelector('#mkSchema [data-i="'+i+'"]'),v=el?String(el.value).trim():'';
-  if(f.req&&v===''){if(el)el.focus();return toast('ستون «'+f.label+'» الزامی است',4500)}
+  const b=mkIn[i],v=b?String(b.get()).trim():'';
+  if(f.req&&v===''){if(b&&b.focus)b.focus();return toast('ستون «'+f.label+'» الزامی است',4500)}
   if(v===''){props[f.k]=f.num?null:'';continue}
-  if(f.num){if(!isNum(v))return toast('مقدار «'+f.label+'» باید عدد باشد',4500);props[f.k]=numOf(v)}else props[f.k]=v}
+  const er=mkErr(f,v);if(er)return toast('«'+f.label+'»: '+er,4500);
+  props[f.k]=f.num?numOf(faDig(v)):v}
  if(addBusy)return;addBusy=true;let fx;try{fx=await userFix(true)}finally{addBusy=false}if(!fx)return;
  let geom,len=0,area=0;
  if(kind==='pt')geom={type:'Point',coordinates:[+lon.toFixed(7),+lat.toFixed(7)]};
@@ -6506,13 +6619,13 @@ function uiBuild(){
  ['bR','bE','bNet','bS','bB','bT','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bPx'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-/* v1.07.00: کلاس موقت «pressing» تا لمس‌های خیلی سریع هم دیده شوند (iOS/Android) */
+/* v1.07.02: کلاس موقت «pressing» تا لمس‌های خیلی سریع هم دیده شوند (iOS/Android) */
 (function(){const SEL='button,.tile,.btn,[role=button],summary,.leaflet-bar a';let cur=null,tm=0;
  document.addEventListener('pointerdown',e=>{const t=e.target&&e.target.closest&&e.target.closest(SEL);if(!t||t.disabled)return;if(cur&&cur!==t)cur.classList.remove('pressing');cur=t;clearTimeout(tm);t.classList.add('pressing')},{passive:true,capture:true});
  const end=()=>{if(!cur)return;const t=cur;clearTimeout(tm);tm=setTimeout(()=>{t.classList.remove('pressing');if(cur===t)cur=null},170)};
  ['pointerup','pointercancel','pointerleave','dragstart'].forEach(ev=>document.addEventListener(ev,end,{passive:true,capture:true}));
  document.addEventListener('touchstart',function(){},{passive:true})})();
-const APP_VER='1.07.00'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.07.02'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);{const sv=document.getElementById('startupVer');if(sv)sv.textContent='نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+' (سبک)'}
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');

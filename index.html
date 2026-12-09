@@ -703,6 +703,19 @@ html[data-theme=dark] #gnGate input[type=text],html[data-theme=dark] #gnGate inp
 #pickPin.gnpin,#mkCenterPin.gnpin{transform:none!important;width:0!important;height:0!important;filter:none!important;z-index:430}
 #mkCenterPin.gnpin:before,#mkCenterPin.gnpin span{display:none!important}
 .gnpin-m{pointer-events:auto}.gnpin-m svg{pointer-events:auto;cursor:grab}
+/* کادر ثبت اطلاعات نشانگر */
+body.gnMkOpen #sMark{display:none!important}
+#gnMkDlg{position:fixed;inset:0;z-index:1450;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+#gnMkDlg[hidden]{display:none}
+.gnmk-card{background:#fff;color:#1d2b25;width:min(560px,100%);max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px #0004;overflow:hidden;direction:rtl}
+@media(min-width:700px){#gnMkDlg{align-items:center}.gnmk-card{border-radius:18px;max-height:86vh}}
+.gnmk-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #e3ebe7;font-size:15px}
+.gnmk-hd button{border:0;background:#f3f7f5;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
+.gnmk-info{padding:6px 14px 0;font-size:12.5px;color:#455;line-height:1.9}
+.gnmk-info #mInfo{margin:0}
+.gnmk-bd{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 14px 0;flex:1;min-height:0}
+.gnmk-bd #mkForm>.bgrid{position:sticky;bottom:0;background:#fff;margin:6px 0 0;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #e3ebe7;z-index:2}
+.gnmk-bd #mkForm .row{flex-wrap:wrap}
 </style>
 <script>
 /* v22: promise-based confirm dialog (replaces native confirm: no site title, Persian buttons) */
@@ -1875,7 +1888,7 @@ const DB={db:null,
  st(sn,m,f){return new Promise(r=>{try{const q=f(DB.db.transaction(sn,m).objectStore(sn));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})},
  run(m,f){return new Promise(r=>{try{const q=f(DB.db.transaction('layers',m).objectStore('layers'));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})},
  put(o){return DB.run('readwrite',st=>st.put(o))},del(id){return DB.run('readwrite',st=>st.delete(id))},clear(){return DB.run('readwrite',st=>st.clear())},all(){return DB.run('readonly',st=>st.getAll()).then(x=>x||[])},impactPut(o){return DB.st('impactRuns','readwrite',st=>st.put(o))},impactGetAll(){return DB.st('impactRuns','readonly',st=>st.getAll()).then(x=>x||[])},impactGet(id){return DB.st('impactRuns','readonly',st=>st.get(id))},impactDel(id){return DB.st('impactRuns','readwrite',st=>st.delete(id))}};
-function saveL(L_){FLT.delete(L_.id);if(L_.virt)return;DB.put({id:L_.id,name:L_.name,geo:L_.geo,color:L_.color,icon:L_.icon,on:L_.on,user:L_.user,noLab:!!L_.noLab,res:!!L_.res,sym:L_.sym||null,lab:L_.lab||null,fill:L_.fill!==false,dash:!!L_.dash,schema:L_.schema||null})}
+function saveL(L_){FLT.delete(L_.id);if(L_.virt)return;DB.put({id:L_.id,name:L_.name,geo:L_.geo,color:L_.color,icon:L_.icon,on:L_.on,user:L_.user,noLab:!!L_.noLab,res:!!L_.res,sym:L_.sym||null,lab:L_.lab||null,fill:L_.fill!==false,dash:!!L_.dash,schema:L_.schema||null,newCols:L_.newCols||[]})}
 
 /* ---------- GeoPackage reader (pure JS SQLite parser, no WASM / no CDN) ---------- */
 function gpkgRead(buf,opt){
@@ -2588,7 +2601,7 @@ function editForm(L_,f){
   const sp=mkColSpec(L_,k),i=mkBuildInput(sp,p[k]==null?'':p[k]);r.firstChild.insertAdjacentHTML('beforeend',' <small style="color:#7a8a83;font-weight:400">('+mkTypeName(sp)+')</small>');r.appendChild(i.el);d.appendChild(r);inputs.push([k,i])});
  const nk=document.createElement('input'),nv=document.createElement('input');
  nk.placeholder='ستون جدید: نام';nv.placeholder='مقدار';nk.style.cssText=css+';margin-top:6px';nv.style.cssText=css+';margin-top:4px';
- const nt=mkTypeSel();d.appendChild(nk);d.appendChild(nt);d.appendChild(nv);nt.onchange=()=>mkDateBind(nv,nt.value==='date');
+ const nt=mkTypeSel();d.appendChild(nk);d.appendChild(nt);d.appendChild(nv);nt.onchange=()=>{mkDateBind(nv,nt.value==='date');mkNumBind(nv,nt.value==='num',false)};
  const mk=(t,c,fn)=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.style.cssText='margin:8px 4px 0 0';b.onclick=fn;d.appendChild(b)};
  mk('ذخیره','',async()=>{
   if(!L_.user&&!L_._ok&&!await dlg('تغییرات فقط روی نسخه ذخیره‌شده داخل برنامه اعمال می‌شود و فایل اصلی تغییر نمی‌کند. ثبت شود؟'))return;
@@ -2597,7 +2610,7 @@ function editForm(L_,f){
   if(nk.value.trim()){const x=mkNewColVal(nt.value,nv.value);if(x.err)return toast(x.err,4500)}
    for(const [k,i] of inputs){const er=i.chk?i.chk():'';if(er)return toast('«'+k+'»: '+er,4500)}
    inputs.forEach(([k,i])=>{const o=p[k];let v=i.get?i.get():i.value;if((typeof o==='number'||(i.sp&&i.sp.num))&&String(v).trim()!==''&&isNum(faDig(v)))v=numOf(faDig(v));p[k]=v});
-  if(nk.value.trim())p[nk.value.trim()]=mkNewColVal(nt.value,nv.value).v;
+  if(nk.value.trim()){const nn=nk.value.trim(),ex=L_.geo.features.some(g=>g&&g.properties&&g.properties!==p&&Object.prototype.hasOwnProperty.call(g.properties,nn));p[nn]=mkNewColVal(nt.value,nv.value).v;if(!ex){L_.newCols=L_.newCols||[];if(!L_.newCols.includes(nn))L_.newCols.push(nn)}}
   applyStamp(f,fx,'ویرایش');
   editingF.delete(f);rebuild(L_);if(atr){map.closePopup();toast('تغییرات در «'+L_.name+'» ذخیره شد')}else{reopen(L_,f);toast('تغییرات ذخیره شد')}});
  mk('لغو','g',()=>{editingF.delete(f);if(atr)map.closePopup();else reopen(L_,f)});
@@ -2614,12 +2627,12 @@ function editModal(L_,f){
  const keys=Object.keys(p).filter(k=>!isImg(p[k])&&!UKEYS.includes(k)&&(p[k]===null||typeof p[k]!=='object'));
  keys.forEach(k=>{
   const r=document.createElement('label');r.className='emF';
-  r.innerHTML='<span class="emK"><span>'+esc(k)+'</span><button type="button" class="emDel" title="حذف این ستون از لایه" aria-label="حذف ستون '+esc(k)+'">🗑 حذف ستون</button></span>';
+  r.innerHTML='<span class="emK"><span>'+esc(k)+'</span>'+(mkColDeletable(L_,k)?'<button type="button" class="emDel" title="حذف این ستون از لایه" aria-label="حذف ستون '+esc(k)+'">🗑 حذف ستون</button>':'')+'</span>';
   const v=p[k]==null?'':String(p[k]);
    let i;if(v.length>60||v.indexOf('\n')>=0){i=document.createElement('textarea');i.rows=3;i.value=v;i.get=()=>i.value;i.chk=()=>'';r.appendChild(i)}
    else{const sp=mkColSpec(L_,k);i=mkBuildInput(sp,v);r.querySelector('.emK>span').insertAdjacentHTML('beforeend',' <small style="color:#7a8a83;font-weight:400">('+mkTypeName(sp)+')</small>');r.appendChild(i.el)}
    bd.appendChild(r);const ent=[k,i];inputs.push(ent);
-  r.querySelector('.emDel').onclick=async e=>{e.preventDefault();e.stopPropagation();
+  (r.querySelector('.emDel')||{}).onclick=async e=>{e.preventDefault();e.stopPropagation();
    const fs_=(L_.geo&&L_.geo.features)||[f],n=fs_.filter(x=>x.properties&&Object.prototype.hasOwnProperty.call(x.properties,k)).length;
    bg._busy=1;let yes=false;try{yes=await dlg('ستون «'+k+'» از همه‌ی عوارض لایه‌ی «'+L_.name+'» ('+n+' عارضه) حذف شود؟\nاین کار قابل بازگشت نیست.')}finally{setTimeout(()=>{bg._busy=0},50)}
    if(!yes)return;
@@ -2628,7 +2641,7 @@ function editModal(L_,f){
  if(!keys.length){const e=document.createElement('div');e.className='emE';e.textContent='این عارضه هنوز مشخصاتی ندارد. می‌توانید ستون جدید اضافه کنید.';bd.appendChild(e)}
  const nw=document.createElement('div');nw.className='emN';nw.innerHTML='<div class="emT">افزودن ستون جدید (اختیاری)</div>';
  const nk=document.createElement('input'),nv=document.createElement('input'),nt=mkTypeSel();nk.placeholder='نام ستون';nv.placeholder='مقدار';
- nw.appendChild(nk);nw.appendChild(nt);nw.appendChild(nv);bd.appendChild(nw);nt.onchange=()=>mkDateBind(nv,nt.value==='date');
+ nw.appendChild(nk);nw.appendChild(nt);nw.appendChild(nv);bd.appendChild(nw);nt.onchange=()=>{mkDateBind(nv,nt.value==='date');mkNumBind(nv,nt.value==='num',false)};
  const ft=document.createElement('div');ft.id='emFt';bx.appendChild(ft);
  const close=()=>{bg.remove();document.removeEventListener('keydown',onKey)};
  const onKey=e=>{if(e.key==='Escape'&&!bg._busy&&!document.getElementById('dlgBg')?.classList.contains('show'))close()};
@@ -2644,7 +2657,7 @@ function editModal(L_,f){
   if(nk.value.trim()){const x=mkNewColVal(nt.value,nv.value);if(x.err)return toast(x.err,4500)}
    for(const [k,i] of inputs){const er=i.chk?i.chk():'';if(er)return toast('«'+k+'»: '+er,4500)}
    inputs.forEach(([k,i])=>{const o=p[k];let v=i.get?i.get():i.value;if((typeof o==='number'||(i.sp&&i.sp.num))&&String(v).trim()!==''&&isNum(faDig(v)))v=numOf(faDig(v));p[k]=v});
-  if(nk.value.trim())p[nk.value.trim()]=mkNewColVal(nt.value,nv.value).v;
+  if(nk.value.trim()){const nn=nk.value.trim(),ex=L_.geo.features.some(g=>g&&g.properties&&g.properties!==p&&Object.prototype.hasOwnProperty.call(g.properties,nn));p[nn]=mkNewColVal(nt.value,nv.value).v;if(!ex){L_.newCols=L_.newCols||[];if(!L_.newCols.includes(nn))L_.newCols.push(nn)}}
   applyStamp(f,fx,'ویرایش');rebuild(L_);close();reopen(L_,f);toast('تغییرات ذخیره شد')};
  bx.addEventListener('keydown',e=>{e.stopPropagation()});
  document.addEventListener('keydown',onKey);
@@ -3429,7 +3442,7 @@ function mkLayer(name,geo,user,sv){
  const L_={id,name,geo,color:sv?sv.color:(user?'#c0392b':colors[(id-1)%colors.length]),icon:sv?sv.icon:(user?'pin':'circle'),on:sv?sv.on!==false:true,user:!!user,res:!!(sv&&sv.res)};
  L_.fill=!(sv&&sv.fill===false);L_.dash=!!(sv&&sv.dash);L_.noLab=!!(sv&&sv.noLab);
  L_.sym=sv&&sv.sym?cleanSym(sv.sym):null;
- L_.lab=sv&&sv.lab?cleanLab(sv.lab):null;L_.schema=sv&&sv.schema||null;
+ L_.lab=sv&&sv.lab?cleanLab(sv.lab):null;L_.schema=sv&&sv.schema||null;L_.newCols=(sv&&sv.newCols)||[];
  L_.lyr=L.geoJSON(geo,{
   filter:f=>!symHidden(L_,f),
   style:f=>{const z=isZoneF(f);return{color:symColor(L_,f)||L_.color,weight:3,fillOpacity:(L_.fill!==false&&!z)?.25:0,dashArray:(L_.dash||z)?'9 7':null}},
@@ -4052,12 +4065,24 @@ function mkErr(sp,v){v=String(v==null?'':v).trim();if(v==='')return'';const z=fa
  if(sp.num){if(!isNum(z))return'باید عدد باشد';if(sp.int&&!/^-?\d+$/.test(z))return'باید عدد صحیح باشد'}
  else if(sp.date&&!MK_DATE_RX.test(z))return'تاریخ را مثل 2026-01-31 یا 1405/11/10 وارد کنید';
  return''}
+/* ---- ورودی عددی (صفحه‌کلید عددی + جلوگیری از حرف) ---- */
+function mkNumBind(inp,on,int){
+ if(inp._nf){inp.removeEventListener('beforeinput',inp._nf.b);inp.removeEventListener('input',inp._nf.i);inp._nf=null}
+ if(!on){inp.inputMode='';inp.removeAttribute('enterkeyhint');return}
+ inp.inputMode=int?'numeric':'decimal';inp.setAttribute('enterkeyhint','done');inp.autocomplete='off';
+ const clean=s=>{s=faDig(s).replace(/٫/g,'.').replace(/[٬,\s]/g,'');const neg=/^-/.test(s);s=s.replace(/[^0-9.]/g,'');
+  if(int)s=s.replace(/\./g,'');else{const k=s.indexOf('.');if(k>=0)s=s.slice(0,k+1)+s.slice(k+1).replace(/\./g,'')}return(neg?'-':'')+s};
+ const b=e=>{if(e.data&&/^insert(Text|Replacement|Composition)/.test(e.inputType||'')&&!/^[0-9۰-۹٠-٩.\-٫]+$/.test(e.data))e.preventDefault()};
+ const i=()=>{const v=clean(inp.value);if(v!==inp.value)inp.value=v};
+ inp.addEventListener('beforeinput',b);inp.addEventListener('input',i);inp._nf={b,i}}
 function mkBuildInput(sp,val){
  const css='width:100%;padding:8px;border:1px solid #cfd9d3;border-radius:8px;font:inherit;direction:rtl;box-sizing:border-box';
  const w=document.createElement('div'),inp=document.createElement('input'),hint=document.createElement('div');
- inp.type='text';inp.style.cssText=css;if(sp.num)inp.inputMode=sp.int?'numeric':'decimal';if(sp.date)mkDateBind(inp,true,mkDateFmt(sp));
+ w.style.cssText='flex:1;min-width:0';inp.type='text';inp.style.cssText=css;inp.autocomplete='off';
+ if(sp.num)mkNumBind(inp,true,sp.int);
+ if(sp.date)mkDateBind(inp,true,mkDateFmt(sp));
  hint.style.cssText='font-size:11px;color:#c0392b';let sel=null;
- const o={el:w,sp,get:()=>sel&&sel.value!=='__new__'?sel.value:inp.value,focus:()=>(sel||inp).focus()};
+ const o={sp,get:()=>sel&&sel.value!=='__new__'?sel.value:inp.value,focus:()=>(sel||inp).focus()};
  o.chk=()=>mkErr(sp,o.get());
  const sv=val==null?'':String(val);
  if(sp.opts&&sp.opts.length){
@@ -4065,11 +4090,18 @@ function mkBuildInput(sp,val){
   sel.innerHTML='<option value="">— انتخاب —</option>'+sp.opts.map(x=>'<option value="'+esc(x.v)+'">'+esc(x.l)+'</option>').join('')+(sp.fixed?'':'<option value="__new__">➕ مقدار جدید…</option>');
   if(sp.opts.some(x=>String(x.v)===sv))sel.value=sv;
   else if(sv!==''){if(sp.fixed){sel.insertAdjacentHTML('beforeend','<option value="'+esc(sv)+'">'+esc(sv)+'</option>');sel.value=sv}else{sel.value='__new__';inp.value=sv}}
-  inp.placeholder='مقدار جدید ('+(sp.num?'عدد':sp.date?'تاریخ':'متن')+')';inp.style.marginTop='4px';
+  inp.placeholder=sp.date?'📅 انتخاب تاریخ شمسی':'مقدار جدید ('+(sp.num?'عدد':'متن')+')';inp.style.marginTop='4px';
   const sync=()=>{inp.style.display=sel.value==='__new__'?'':'none';hint.textContent=''};
-  sel.onchange=()=>{sync();if(sel.value==='__new__')inp.focus()};sync();w.appendChild(sel);w.appendChild(inp)}
+  sel.onchange=()=>{sync();if(sel.value==='__new__'&&!sp.date)inp.focus()};sync();w.appendChild(sel);w.appendChild(inp)}
  else{inp.value=sv;w.appendChild(inp)}
- inp.oninput=()=>{hint.textContent=mkErr(sp,inp.value)};w.appendChild(hint);return o}
+ inp.addEventListener('input',()=>{hint.textContent=mkErr(sp,inp.value)});w.appendChild(hint);
+ const wrap=document.createElement('div'),xb=document.createElement('button');
+ wrap.style.cssText='display:flex;gap:6px;align-items:flex-start';
+ xb.type='button';xb.textContent='×';xb.title='پاک کردن مقدار';xb.setAttribute('aria-label','پاک کردن مقدار');
+ xb.style.cssText='flex:none;width:38px;height:38px;border:1px solid #cfd9d3;background:#f3f7f5;border-radius:8px;font-size:22px;line-height:1;cursor:pointer;color:#c0392b;padding:0';
+ xb.onclick=e=>{e.preventDefault();e.stopPropagation();if(sel){sel.value='';sel.onchange()}inp.value='';hint.textContent=''};
+ wrap.appendChild(w);wrap.appendChild(xb);o.el=wrap;return o}
+
 /* ---- تقویم شمسی (بدون کتابخانه‌ی بیرونی) برای ستون‌های تاریخ ---- */
 function mkG2J(gy,gm,gd){const gdm=[0,31,59,90,120,151,181,212,243,273,304,334];const gy2=gm>2?gy+1:gy;let days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd+gdm[gm-1];
  let jy=-1595+33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}
@@ -4128,10 +4160,7 @@ function mkSchemaOf(L_){
   if(!auto)for(const[r,a] of MK_AUTO_RX)if(r.test(k)){auto=a;break}
   if(/^R_/i.test(k))req=true;
   /* تشخیص شماره‌ی خودکار از روی داده: ستون یکتا با نام شبیه شناسه و مقدارهای «پیشوند-عدد» یا عدد صحیح → مقدار بعدی پیشنهاد می‌شود (قابل ویرایش) */
-  const q=P[k];
-  if(!auto&&!c.opts&&!(def!=null)&&MK_IDLIKE.test(k)&&q&&q.n>0&&!q.over&&q.m.size===q.n){
-   if(q.pat)def=idFmt(pre,seqNext(feats,k,pre,L_.name+'|'+pre+'|'+k));
-   else if(q.num&&q.int)def=String(q.mx+1)}
+
   return Object.assign({},sp,{auto,req:req&&!auto,def})})}
 let mkFlds=[],mkSchKey='',mkIn={};
 function mkAutoPreview(T){const el=$('mkAutoLine');if(!el)return;
@@ -4151,7 +4180,7 @@ function mkSchemaRender(T){
   const b=mkBuildInput(f,f.def);mkIn[i]=b;lb.appendChild(b.el);r.appendChild(lb);return r};
  const reqs=[],opts=[];fl.forEach((f,i)=>{if(!f.auto)(f.req?reqs:opts).push([f,i])});
  reqs.forEach(([f,i])=>box.appendChild(rowEl(f,i)));
- if(opts.length){const d=document.createElement('details');if(!reqs.length)d.open=true;d.innerHTML='<summary style="font-size:13px;margin:6px 0">ستون‌های اختیاری ('+opts.length+')</summary>';opts.forEach(([f,i])=>d.appendChild(rowEl(f,i)));box.appendChild(d)}
+ if(opts.length){const d=document.createElement('details');d.open=true;d.innerHTML='<summary style="font-size:13px;margin:6px 0">ستون‌های اختیاری ('+opts.length+')</summary>';opts.forEach(([f,i])=>d.appendChild(rowEl(f,i)));box.appendChild(d)}
  if(!fl.length){const e=document.createElement('div');e.style.cssText='font-size:12px;color:#b9770e';e.textContent='این لایه ستونی ندارد؛ فقط هندسه، کد و کد دستگاه ثبت می‌شود.';box.appendChild(e)}
  mkAutoPreview(T)}
 {const rb=rebuild;rebuild=function(L_){try{if(L_)mkProfCache.delete(L_.id)}catch(e){}return rb.apply(this,arguments)}}
@@ -4177,10 +4206,10 @@ async function mkSaveTarget(kind,lat,lon){
   const er=mkErr(f,v);if(er)return toast('«'+f.label+'»: '+er,4500);
   props[f.k]=f.num?numOf(faDig(v)):v}
  if(addBusy)return;addBusy=true;let fx;try{fx=await userFix(true)}finally{addBusy=false}if(!fx)return;
- let geom,len=0,area=0;
+ let geom,len=0,area=0,per=0;
  if(kind==='pt')geom={type:'Point',coordinates:[+lon.toFixed(7),+lat.toFixed(7)]};
  else if(kind==='ln'){len=lnLength();geom={type:'LineString',coordinates:ln.pts.map(p=>[+p.lng.toFixed(7),+p.lat.toFixed(7)])}}
- else{const st=pgStats();let poly=st.f;try{poly=turf.rewind(poly,{reverse:false})}catch(e){}area=st.a;geom=poly.geometry}
+ else{const st=pgStats();let poly=st.f;try{poly=turf.rewind(poly,{reverse:false})}catch(e){}area=st.a;per=st.per;geom=poly.geometry}
  const feats=mkAllFeats(T),pre=idPrefix(),commits=[];let idShown='';
  const putId=col=>{const key=T.name+'|'+pre+'|'+col,n=seqNext(feats,col,pre,key);props[col]=idFmt(pre,n);commits.push([key,n]);if(!idShown)idShown=props[col]};
  for(const f of fl){if(!f.auto)continue;
@@ -4193,6 +4222,8 @@ async function mkSaveTarget(kind,lat,lon){
   else if(f.auto==='x')props[f.k]=kind==='pt'?+lon.toFixed(7):null;
   else if(f.auto==='y')props[f.k]=kind==='pt'?+lat.toFixed(7):null}
  if(!fl.some(f=>f.auto==='id'))putId('کد');
+ if(kind==='ln'&&!fl.some(f=>f.auto==='len'))props['طول (متر)']=Math.round(len*100)/100;
+ if(kind==='pg'&&!fl.some(f=>f.auto==='area')){props['مساحت (متر مربع)']=Math.round(area*100)/100;props['محیط (متر)']=Math.round(per*100)/100}
  props['کد دستگاه']=devCode();
  if(mPhoto)props['عکس']=await PH.put(mPhoto);
  const feat={type:'Feature',properties:props,geometry:geom};applyStamp(feat,fx,'ایجاد');
@@ -4232,6 +4263,31 @@ function gnUpdateNotice(){
  map.on('movestart',()=>{clearTimeout(dt);pins().forEach(p=>{p.classList.remove('drop');p.classList.add('lift')})});
  map.on('moveend',()=>{pins().forEach(p=>{p.classList.remove('lift');p.classList.add('drop')});dt=setTimeout(()=>pins().forEach(p=>p.classList.remove('drop')),450)})}
 
+
+/* ---- کادر ثبت اطلاعات (بعد از انتخاب مکان/ترسیم) ---- */
+const mkColDeletable=(L_,k)=>!UKEYS.includes(k)&&k!=='عکس'&&((L_.newCols||[]).includes(k)||(!!L_.user&&!L_.name.endsWith(ADD_SUF)&&!MK_RES.includes(k)));
+let mkDlgEl=null;
+function mkDlgBuild(){
+ if(mkDlgEl)return mkDlgEl;
+ const bg=document.createElement('div');bg.id='gnMkDlg';bg.hidden=true;
+ bg.innerHTML='<div class="gnmk-card" role="dialog" aria-modal="true"><div class="gnmk-hd"><b id="gnMkTtl"></b><button type="button" id="gnMkX" aria-label="حذف و انصراف">✕</button></div><div class="gnmk-info"><div id="gnMkInfo"></div><div id="gnMkMeasure"></div></div><div class="gnmk-bd" id="gnMkBd"></div></div>';
+ document.body.appendChild(bg);$('gnMkX').onclick=()=>$('mCancel').onclick();return mkDlgEl=bg}
+function mkDlgTitle(){const T=mkTgtLayer(),el=$('gnMkTtl');if(el)el.textContent=(mkType==='pt'?'ثبت نقطه':mkType==='ln'?'ثبت خط':'ثبت چندضلعی')+(T?' — «'+T.name+'»':'')}
+function mkDlgMeasure(){const el=$('gnMkMeasure');if(!el)return;let h='';
+ try{if(mkType==='ln'&&ln.pts.length>1)h='طول خط: <b>'+fmtD(lnLength())+'</b> <span style="color:#7a8a83">(به‌صورت خودکار در ستون «طول (متر)» ثبت می‌شود)</span>';
+  else if(mkType==='pg'&&pg.pts.length>2){const s=pgStats();h='مساحت: <b>'+fmtD2(s.a)+'</b> | محیط: <b>'+fmtD(s.per)+'</b> <span style="color:#7a8a83">(به‌صورت خودکار ثبت می‌شود)</span>'}}catch(e){}
+ el.innerHTML=h}
+function mkDlgOpen(){
+ const bg=mkDlgBuild();
+ if(bg.hidden){const f=$('mkForm'),mi=$('mInfo');$('gnMkBd').appendChild(f);$('gnMkInfo').appendChild(mi);bg.hidden=false;document.body.classList.add('gnMkOpen');$('mCancel').textContent='🗑 حذف و انصراف';mkTgtSync()}
+ $('mkForm').hidden=false;mkDlgTitle();mkDlgMeasure()}
+function mkDlgClose(){
+ const bg=mkDlgEl;if(!bg||bg.hidden)return;
+ const sm=$('sMark'),f=$('mkForm'),mi=$('mInfo');sm.appendChild(f);sm.appendChild(mi);f.hidden=true;
+ bg.hidden=true;document.body.classList.remove('gnMkOpen')}
+{const u0=mkUI;mkUI=function(){u0();if(pg.phase==='form'&&mkMode){$('mkHint').textContent='مشخصات را در کادر باز شده کامل کنید.';mkDlgOpen()}else mkDlgClose()}}
+{const s0=setMk;setMk=function(on){const r=s0.apply(this,arguments);if(!on)mkDlgClose();return r}}
+
 /* ---------- Custom columns for markers / polygons ---------- */
 const MK_RES=['نام','توضیحات','طول (متر)','مساحت (متر مربع)','محیط (متر)','تاریخ شمسی','زمان','عکس','کد','کد دستگاه'];
 const MK_LS='geonegar-mk-cols-v1';
@@ -4241,6 +4297,7 @@ function mkColAdd(pre){
  r.innerHTML='<div class="g2"><input class="n" type="text" placeholder="نام ستون" maxlength="40" style="direction:rtl"><input class="v" type="text" placeholder="مقدار" style="direction:rtl"></div><div class="g2"><select class="t"><option value="text">نوع: متن</option><option value="num">نوع: عدد</option></select><button type="button" class="btn r x" style="padding:8px">✕ حذف ستون</button></div>';
  if(pre){r.querySelector('.n').value=pre.n||'';r.querySelector('.t').value=pre.t==='num'?'num':'text'}
  r.querySelector('.n').oninput=r.querySelector('.t').onchange=mkColsSave;
+ {const sl=r.querySelector('.t'),vi=r.querySelector('.v'),ap=()=>mkNumBind(vi,sl.value==='num',false);sl.addEventListener('change',ap);ap()}
  r.querySelector('.x').onclick=()=>{r.remove();mkColsSave()};
  $('mkCols').appendChild(r);mkColsSave();return r}
 function mkColsClear(){document.querySelectorAll('#mkCols .mkc .v').forEach(i=>{i.value=''})}
@@ -4256,7 +4313,7 @@ function mkColsRead(){
   seen.add(n);
   if(t==='num'){
    if(v==='')out[n]=null;
-   else if(isNum(v))out[n]=numOf(v);
+   else if(isNum(faDig(v)))out[n]=numOf(faDig(v));
    else{toast('مقدار ستون «'+n+'» باید عدد باشد',5000);return null}}
   else out[n]=v}
  return out}
@@ -8010,11 +8067,11 @@ slq.tool=slDef().tool||'attr';
 function colUsage(L_,k){let n=0;for(const f of L_.geo.features){const v=f&&f.properties&&f.properties[k];if(v!==undefined&&v!==null&&v!=='')n++}return n}
 function colDelPanel(L_,box,done){
  box.innerHTML='';
- const all=atCols(L_),prot=all.filter(c=>UKEYS.includes(c)),cols=all.filter(c=>!UKEYS.includes(c));
+ const all=atCols(L_),prot=all.filter(c=>!mkColDeletable(L_,c)),cols=all.filter(c=>mkColDeletable(L_,c));
  const total=L_.geo.features.length;
  const note=document.createElement('div');note.className='rep-note';
- if(!cols.length){note.textContent='این لایه ستونی برای حذف ندارد.';box.appendChild(note);return}
- note.textContent='ستون‌هایی را که لازم ندارید تیک بزنید و «حذف ستون‌های انتخاب‌شده» را لمس کنید. فقط مشخصات لایه‌ی داخل برنامه تغییر می‌کند؛ فایل اصلی دست‌نخورده می‌ماند.'+(prot.length?' ستون‌های ثبت موقعیت کاربر ('+prot.length+' ستون) برای حفظ سوابق، قابل حذف نیستند.':'');
+ if(!cols.length){note.textContent='فقط ستون‌هایی که خودتان در برنامه ساخته‌اید قابل حذف‌اند و این لایه چنین ستونی ندارد.';box.appendChild(note);return}
+ note.textContent='فقط ستون‌هایی که خودتان در برنامه ساخته‌اید قابل حذف‌اند؛ ستون‌های تیک‌خورده را با «حذف ستون‌های انتخاب‌شده» پاک کنید. فایل اصلی دست‌نخورده می‌ماند.'+(prot.length?' ستون‌های اصلی لایه و ثبت موقعیت کاربر ('+prot.length+' ستون) حذف نمی‌شوند.':'');
  box.appendChild(note);
  const q=document.createElement('input');q.type='search';q.placeholder='جستجوی نام ستون ...';q.className='rp-in';box.appendChild(q);
  const bar=document.createElement('div');bar.className='bgrid c2';

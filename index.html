@@ -9,9 +9,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.07.02">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.07.02">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.07.02">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.07.03">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.07.03">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.07.03">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -360,7 +360,7 @@ html,body{overscroll-behavior-y:contain}
 
 
 /* ===== login gate / session / security page (v1.05.49) ===== */
-html.gn-locked body>*:not(#gnGate):not(#startupSplash){visibility:hidden!important}
+html.gn-locked body>*:not(#gnGate):not(#startupSplash):not(#gnUpd){visibility:hidden!important}
 #gnGate{position:fixed;inset:0;z-index:19000;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;background:radial-gradient(circle at 50% 30%,#eaf5f2 0,#d3e6e0 55%,#bcd6cf 100%);font-family:inherit}
 html[data-theme=dark] #gnGate{background:radial-gradient(circle at 50% 30%,#232b33 0,#14181d 70%)}
 #gnCard{width:100%;max-width:380px;background:#fff;color:#17261f;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.22);padding:22px 20px 18px;margin:auto}
@@ -716,6 +716,25 @@ body.gnMkOpen #sMark{display:none!important}
 .gnmk-bd{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 14px 0;flex:1;min-height:0}
 .gnmk-bd #mkForm>.bgrid{position:sticky;bottom:0;background:#fff;margin:6px 0 0;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #e3ebe7;z-index:2}
 .gnmk-bd #mkForm .row{flex-wrap:wrap}
+/* v1.07.03: چیدمان یکدست کادر ثبت و پنل نشانگر */
+.gnmk-card{background:var(--sf,#fff);color:var(--fg,#1d2b25);width:min(560px,100%)}
+@media(min-width:720px){#gnMkDlg{align-items:center;padding:16px}.gnmk-card{width:min(560px,calc(100% - 32px));border-radius:16px;max-height:84vh}}
+.gnmk-bd .btn,.gnmk-bd .icb{box-sizing:border-box;min-height:44px;margin:0;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.45;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:6px;width:100%;cursor:pointer}
+.gnmk-bd .row{display:flex;gap:8px;margin:6px 0;flex-wrap:wrap;align-items:center}
+.gnmk-bd .row>input[type=text]{flex:1 1 150px;min-width:0;box-sizing:border-box;padding:10px 12px;border:1px solid #cfd9d3;border-radius:10px;font:inherit;font-size:14px}
+.gnmk-bd .row.brow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.gnmk-bd .row.brow .thumb{grid-column:1/-1;justify-self:center;max-height:110px;border-radius:8px}
+.gnmk-bd #mkForm>.bgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.gnmk-card[data-k="pt"] #mCancel{grid-column:1/-1}
+.gnmk-bd #mkFree .bgrid{display:grid!important;grid-template-columns:1fr!important;position:static;box-shadow:none;border:0;padding:0;margin:6px 0}
+.gnmk-bd .sjh{margin:8px 0 4px;font-weight:700;font-size:14px}
+#mkPickBar .bgrid,#mkPickBar .bgrid.c2{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important;gap:8px;position:static;box-shadow:none;padding:0;margin:8px 0;background:transparent}
+#mkPickBar .bgrid>.btn{width:100%;box-sizing:border-box;min-height:46px;margin:0}
+#sMark .seg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#sMark .seg button{width:100%;flex:none!important}
+@media(min-width:720px){
+ #sMark.sheet:not(.peek){left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;width:min(560px,calc(100% - 32px))!important;padding-left:16px!important;padding-right:16px!important}
+}
 </style>
 <script>
 /* v22: promise-based confirm dialog (replaces native confirm: no site title, Persian buttons) */
@@ -735,9 +754,9 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.07.02" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.07.03" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
- <div id="startupVer">نسخه ۱.۰۷.۰۲</div>
+ <div id="startupVer">نسخه ۱.۰۷.۰۳</div>
 </div>
 
 <div id="map"></div><div id="cross"></div><div id="mkCenterPin" class="gnpin" aria-hidden="true"><svg viewBox="0 0 44 60" aria-hidden="true"><circle cx="22" cy="19" r="17" fill="#5b5ff5" stroke="#fff" stroke-width="2.5"/><circle cx="22" cy="19" r="6.5" fill="#fff"/><rect x="20.8" y="36" width="2.4" height="22" rx="1.2" fill="#3b3f63"/></svg><i></i></div>
@@ -1176,7 +1195,7 @@ return new Promise(function(r){res=r})}})();
 .tpRow .nwb{flex:none;white-space:nowrap}
 .tpLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:6px 0}.tpLegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:4px;vertical-align:-1px}
 .nwnum{background:#ffd600!important;border:2px solid #212121!important;color:#000!important;font-weight:800;border-radius:50%;padding:0 6px!important;box-shadow:none!important}.nwnum:before{display:none!important}
-/* ===== v1.07.02: بازخورد لمس — برجستگی/تورفتگی و تغییر رنگ هنگام کلیک روی همه‌ی دکمه‌ها ===== */
+/* ===== v1.07.03: بازخورد لمس — برجستگی/تورفتگی و تغییر رنگ هنگام کلیک روی همه‌ی دکمه‌ها ===== */
 button,.tile,.btn,[role=button],summary,.leaflet-bar a,.leaflet-control a{-webkit-tap-highlight-color:rgba(32,150,120,.25);touch-action:manipulation;transition:transform .09s ease,box-shadow .09s ease,filter .09s ease,background-color .09s ease}
 button:not(:disabled):not(.pr-off),.tile,.btn,[role=button],summary,.leaflet-bar a{box-shadow:0 1px 2px rgba(0,0,0,.12)}
 button:not(:disabled):active,.tile:active,.btn:active,[role=button]:active,summary:active,.leaflet-bar a:active,.pressing{transform:scale(.95)!important;filter:brightness(.86) saturate(1.15);box-shadow:inset 0 3px 7px rgba(0,0,0,.28)!important}
@@ -4033,7 +4052,7 @@ const mkEligible=kind=>layers.filter(l=>!l.res&&!l.virt&&!l.name.endsWith(ADD_SU
 function mkTgtLayer(){const e=$('mkTgt');if(!e||!e.value)return null;return layers.find(l=>String(l.id)===e.value)||null}
 const mkAddedOf=T=>layers.find(l=>l.name===T.name+ADD_SUF);
 const mkAllFeats=T=>{const A=mkAddedOf(T);return(T.geo.features||[]).concat(A?A.geo.features:[])};
-/* ---- v1.07.02: تشخیص نوع و گروه‌بندی مقدارهای هر ستون (حداکثر ۲۰ مقدار) + ورودی تایپ‌دار برای فرم نشانگر و ویرایش ---- */
+/* ---- v1.07.03: تشخیص نوع و گروه‌بندی مقدارهای هر ستون (حداکثر ۲۰ مقدار) + ورودی تایپ‌دار برای فرم نشانگر و ویرایش ---- */
 const GN_PIN='<svg viewBox="0 0 44 60" aria-hidden="true"><circle cx="22" cy="19" r="17" fill="#5b5ff5" stroke="#fff" stroke-width="2.5"/><circle cx="22" cy="19" r="6.5" fill="#fff"/><rect x="20.8" y="36" width="2.4" height="22" rx="1.2" fill="#3b3f63"/></svg><i></i>';
 const MK_IDLIKE=/(^|[_\s-])(id|uid|code|no|num|number|seq)$|^(id|code)(?![a-z])|شماره|کد|ردیف/i;
 const MK_DATE_RX=/^\d{3,4}[-\/.]\d{1,2}[-\/.]\d{1,2}/;
@@ -4150,6 +4169,8 @@ function mkNewColVal(t,v){const s=String(v==null?'':v).trim();if(s==='')return{v
  if(t==='num'){const z=faDig(s);return isNum(z)?{v:numOf(z)}:{err:'مقدار ستون جدید باید عدد باشد'}}
  if(t==='date')return MK_DATE_RX.test(faDig(s))?{v:s}:{err:'تاریخ ستون جدید را مثل 2026-01-31 یا 1405/11/10 وارد کنید'};
  return{v:s}}
+const MK_LEN_RX=/طول|length|(^|[_\s])len(gth)?($|[_\s])|shape_?len/i,MK_LEN_NO=/جغرافیایی|longitude|(^|[_\s])lon(g)?($|[_\s])|کاربر/i,MK_AREA_RX=/مساحت|area/i,MK_PER_RX=/محیط|perim/i;
+function mkMeasures(kind){try{if(kind==='ln'&&ln&&ln.pts.length>1)return{len:lnLength()};if(kind==='pg'&&pg&&pg.pts.length>2){const s=pgStats();return{area:s.a,per:s.per}}}catch(e){}return{}}
 function mkSchemaOf(L_){
  const cfg=(L_.schema&&L_.schema.f)||{},feats=L_.geo.features||[],keys=[],seen=new Set(),P=mkProfiles(L_);
  feats.slice(0,500).forEach(f=>Object.keys(f.properties||{}).forEach(k=>{if(!seen.has(k)){seen.add(k);keys.push(k)}}));
@@ -4161,7 +4182,12 @@ function mkSchemaOf(L_){
   if(/^R_/i.test(k))req=true;
   /* تشخیص شماره‌ی خودکار از روی داده: ستون یکتا با نام شبیه شناسه و مقدارهای «پیشوند-عدد» یا عدد صحیح → مقدار بعدی پیشنهاد می‌شود (قابل ویرایش) */
 
-  return Object.assign({},sp,{auto,req:req&&!auto,def})})}
+  let measure='';const ms=mkMeasures(mkType),r2=x=>String(Math.round(x*100)/100);
+  if(!auto){
+   if(mkType==='ln'&&ms.len!=null&&MK_LEN_RX.test(k)&&!MK_LEN_NO.test(k)){measure='len';def=r2(ms.len)}
+   else if(mkType==='pg'&&ms.area!=null){if(MK_AREA_RX.test(k)){measure='area';def=r2(ms.area)}else if(MK_PER_RX.test(k)){measure='per';def=r2(ms.per)}}}
+  if(measure)Object.assign(sp,{opts:null,fixed:false,num:true,int:false});
+  return Object.assign({},sp,{auto,req:req&&!auto,def,measure})})}
 let mkFlds=[],mkSchKey='',mkIn={};
 function mkAutoPreview(T){const el=$('mkAutoLine');if(!el)return;
  const pre=idPrefix(),parts=[];
@@ -4176,7 +4202,7 @@ function mkSchemaRender(T){
  const hd=document.createElement('div');hd.className='sjh';hd.textContent='اطلاعات «'+T.name+'»';box.appendChild(hd);
  const al=document.createElement('div');al.id='mkAutoLine';al.style.cssText='font-size:12px;color:#555;margin:4px 0';box.appendChild(al);
  const rowEl=(f,i)=>{const r=document.createElement('div');r.className='row';const lb=document.createElement('label');lb.style.cssText='flex:1;font-size:13px';
-  lb.innerHTML=esc(f.label)+(f.req?' <b style="color:#c0392b">*</b>':'')+' <small style="color:#7a8a83">('+mkTypeName(f)+')</small>';
+  lb.innerHTML=esc(f.label)+(f.req?' <b style="color:#c0392b">*</b>':'')+' <small style="color:#7a8a83">('+mkTypeName(f)+')</small>'+(f.measure?' <small style="color:#1a73e8">محاسبه‌شده — قابل ویرایش</small>':'');
   const b=mkBuildInput(f,f.def);mkIn[i]=b;lb.appendChild(b.el);r.appendChild(lb);return r};
  const reqs=[],opts=[];fl.forEach((f,i)=>{if(!f.auto)(f.req?reqs:opts).push([f,i])});
  reqs.forEach(([f,i])=>box.appendChild(rowEl(f,i)));
@@ -4222,8 +4248,8 @@ async function mkSaveTarget(kind,lat,lon){
   else if(f.auto==='x')props[f.k]=kind==='pt'?+lon.toFixed(7):null;
   else if(f.auto==='y')props[f.k]=kind==='pt'?+lat.toFixed(7):null}
  if(!fl.some(f=>f.auto==='id'))putId('کد');
- if(kind==='ln'&&!fl.some(f=>f.auto==='len'))props['طول (متر)']=Math.round(len*100)/100;
- if(kind==='pg'&&!fl.some(f=>f.auto==='area')){props['مساحت (متر مربع)']=Math.round(area*100)/100;props['محیط (متر)']=Math.round(per*100)/100}
+ if(kind==='ln'&&!fl.some(f=>f.auto==='len'||f.measure==='len'))props['طول (متر)']=Math.round(len*100)/100;
+ if(kind==='pg'){if(!fl.some(f=>f.auto==='area'||f.measure==='area'))props['مساحت (متر مربع)']=Math.round(area*100)/100;if(!fl.some(f=>f.measure==='per'))props['محیط (متر)']=Math.round(per*100)/100}
  props['کد دستگاه']=devCode();
  if(mPhoto)props['عکس']=await PH.put(mPhoto);
  const feat={type:'Feature',properties:props,geometry:geom};applyStamp(feat,fx,'ایجاد');
@@ -4279,7 +4305,8 @@ function mkDlgMeasure(){const el=$('gnMkMeasure');if(!el)return;let h='';
  el.innerHTML=h}
 function mkDlgOpen(){
  const bg=mkDlgBuild();
- if(bg.hidden){const f=$('mkForm'),mi=$('mInfo');$('gnMkBd').appendChild(f);$('gnMkInfo').appendChild(mi);bg.hidden=false;document.body.classList.add('gnMkOpen');$('mCancel').textContent='🗑 حذف و انصراف';mkTgtSync()}
+ if(bg.hidden){const f=$('mkForm'),mi=$('mInfo');$('gnMkBd').appendChild(f);$('gnMkInfo').appendChild(mi);bg.hidden=false;document.body.classList.add('gnMkOpen');$('mCancel').textContent='🗑 حذف و انصراف';const pr=$('mShot')&&$('mShot').parentNode;if(pr)pr.classList.add('brow');mkSchKey='';mkTgtSync()}
+ bg.firstChild.setAttribute('data-k',mkType);
  $('mkForm').hidden=false;mkDlgTitle();mkDlgMeasure()}
 function mkDlgClose(){
  const bg=mkDlgEl;if(!bg||bg.hidden)return;
@@ -6676,13 +6703,13 @@ function uiBuild(){
  ['bR','bE','bNet','bS','bB','bT','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bPx'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-/* v1.07.02: کلاس موقت «pressing» تا لمس‌های خیلی سریع هم دیده شوند (iOS/Android) */
+/* v1.07.03: کلاس موقت «pressing» تا لمس‌های خیلی سریع هم دیده شوند (iOS/Android) */
 (function(){const SEL='button,.tile,.btn,[role=button],summary,.leaflet-bar a';let cur=null,tm=0;
  document.addEventListener('pointerdown',e=>{const t=e.target&&e.target.closest&&e.target.closest(SEL);if(!t||t.disabled)return;if(cur&&cur!==t)cur.classList.remove('pressing');cur=t;clearTimeout(tm);t.classList.add('pressing')},{passive:true,capture:true});
  const end=()=>{if(!cur)return;const t=cur;clearTimeout(tm);tm=setTimeout(()=>{t.classList.remove('pressing');if(cur===t)cur=null},170)};
  ['pointerup','pointercancel','pointerleave','dragstart'].forEach(ev=>document.addEventListener(ev,end,{passive:true,capture:true}));
  document.addEventListener('touchstart',function(){},{passive:true})})();
-const APP_VER='1.07.02'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.07.03'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);{const sv=document.getElementById('startupVer');if(sv)sv.textContent='نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])+' (سبک)'}
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');

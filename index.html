@@ -9,9 +9,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=02.01.01">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=02.01.01">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=02.01.01">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=02.01.02">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=02.01.02">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=02.01.02">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -716,7 +716,7 @@ body.gnMkOpen #sMark{display:none!important}
 .gnmk-bd{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 14px 0;flex:1;min-height:0}
 .gnmk-bd #mkForm>.bgrid{position:sticky;bottom:0;background:#fff;margin:6px 0 0;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #e3ebe7;z-index:2}
 .gnmk-bd #mkForm .row{flex-wrap:wrap}
-/* v02.01.01: چیدمان یکدست کادر ثبت و پنل نشانگر */
+/* v02.01.02: چیدمان یکدست کادر ثبت و پنل نشانگر */
 .gnmk-card{background:var(--sf,#fff);color:var(--fg,#1d2b25);width:min(560px,100%)}
 @media(min-width:720px){#gnMkDlg{align-items:center;padding:16px}.gnmk-card{width:min(560px,calc(100% - 32px));border-radius:16px;max-height:84vh}}
 .gnmk-bd .btn,.gnmk-bd .icb{box-sizing:border-box;min-height:44px;margin:0;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.45;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:6px;width:100%;cursor:pointer}
@@ -735,7 +735,7 @@ body.gnMkOpen #sMark{display:none!important}
 @media(min-width:720px){
  #sMark.sheet:not(.peek){left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;width:min(560px,calc(100% - 32px))!important;padding-left:16px!important;padding-right:16px!important}
 }
-/* v02.01.01: دوربین بالای کادرها، دکمه‌های هم‌اندازه، رأس‌های قابل جابه‌جایی در شناسایی */
+/* v02.01.02: دوربین بالای کادرها، دکمه‌های هم‌اندازه، رأس‌های قابل جابه‌جایی در شناسایی */
 #mkPickDock .mkPickActions:not(.l3) #mkPickOk,#mkPickDock .mkPickActions:not(.l3) #mkPickCancel{grid-column:auto!important;width:100%}
 .idv{width:20px;height:20px;margin:3px;border-radius:50%;background:#e91e63;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);transition:transform .15s}
 .idv.lift{transform:scale(1.35)}
@@ -770,6 +770,45 @@ body.gnMkOpen #sMark{display:none!important}
 .gnct-bd{padding:2px 8px 2px 4px}
 .leaflet-control-layers-list{max-height:62vh;overflow:auto}
 .gng-compact .lay>*:not(:first-child){display:none!important}.gng-compact .lay{padding-top:6px;padding-bottom:6px}.gng-compact .gng-bar .gng-new{display:none}
+/* v01.01.02 */
+.gng-add{border:1px solid #9db8ae;background:#fff;border-radius:8px;width:30px;height:28px;margin-left:6px;padding:0;font-size:14px;cursor:pointer;vertical-align:middle}
+.gng-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+.gng-head label{display:flex;align-items:center;gap:6px;font-size:13px}
+.gng-ob{border:1px solid #cfd9d3;background:#f3f7f5;border-radius:8px;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.gng-opts[hidden]{display:none}
+.lay.gng-sel{box-shadow:0 0 0 2px #1a73e844}
+#layList>.lay>b,.gng-bd .lay>b,.gng-free .lay>b{cursor:pointer}
+#gngStrip{position:fixed;z-index:1600;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#fffffff2;border:2px solid #1a73e8;border-radius:12px;box-shadow:0 6px 20px #0004;max-height:42vh;overflow:auto}
+#gngStrip .gng-st-t{flex:1 1 100%;font-size:11.5px;color:#455}
+.gng-chip{padding:9px 12px;border-radius:999px;background:#e4f1ec;border:1px solid #9db8ae;font-size:13px;font-weight:700}
+.gng-chip0{background:#fdecea;border-color:#e3b0aa}
+.gng-chip.gng-over{outline:0;background:#cfe3ff!important;border-color:#1a73e8}
+.gng-pick{display:grid;grid-template-columns:1fr;gap:8px}
+.gng-pick .btn{width:100%;min-height:44px}
+.gnpd{position:fixed;inset:0;z-index:1460;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.gnpd-c{background:var(--sf,#fff);color:var(--fg,#1d2b25);width:min(560px,100%);max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px #0004;overflow:hidden;direction:rtl}
+@media(min-width:720px){.gnpd{align-items:center;padding:16px}.gnpd-c{width:min(560px,calc(100% - 32px));border-radius:16px;max-height:84vh}}
+.gnpd-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid #e3ebe7;font-size:15px}
+.gnpd-x{border:0;background:#f3f7f5;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;flex:none}
+.gnpd-b{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 14px;flex:1;min-height:0}
+.gnpd-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #e3ebe7}
+.gnpd-f.one{grid-template-columns:1fr}
+.gnpd-f .btn,.gnpd-b .btn{box-sizing:border-box;min-height:44px;margin:0;padding:9px 12px;border-radius:10px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.gnpd-f .btn{width:100%}
+.gnpd-b .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.gnpd-b select,.gnpd-b input[type=text],.gnpd-b input[type=number],.gnpd-b textarea{box-sizing:border-box;padding:8px;border:1px solid #cfd9d3;border-radius:8px;font:inherit;max-width:100%}
+.gnpd-b .sr{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #eef2f0}
+.gnpd-b .sr .sv{flex:1;word-break:break-word}.gnpd-b .sr .sc{font-size:12px;color:#7a8a83}
+.gnpd-b .chip{border:1px solid #cfd9d3;background:#f3f7f5;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.gnpd-b .sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #9db8ae;cursor:pointer;padding:0}
+.gnpd-b .sw.on{box-shadow:0 0 0 3px #1a73e8}
+#mkPickBar #pgUndo,#mkPickBar #pgClr,#mkPickBar #pgDone,#mkPickBar #mkCount{display:none!important}
+/* پاپ‌آپ عارضه: دکمه‌های هم‌اندازه، عکس کوچک، دانلود در نمایشگر عکس */
+.pbgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.pbgrid .btn{margin:0!important;width:100%;min-height:42px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:8px 10px;font-size:13.5px}
+.pbgrid>.btn:last-child:nth-child(odd){grid-column:1/-1}
+.leaflet-popup-content img.pimg{display:block;width:100%;height:120px;object-fit:cover;border-radius:10px;margin:6px 0 2px}
+#pvDl{border:0;border-radius:10px;padding:8px 12px;background:#1a73e8;color:#fff;font:inherit;font-size:13px;cursor:pointer}
 </style>
 <script>
 /* v22: promise-based confirm dialog (replaces native confirm: no site title, Persian buttons) */
@@ -789,9 +828,9 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=02.01.01" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=02.01.02" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
- <div id="startupVer">نسخه ۰۲.۰۱.۰۱</div>
+ <div id="startupVer">نسخه ۰۲.۰۱.۰۲</div>
 </div>
 
 <div id="map"></div><div id="cross"></div><div id="mkCenterPin" class="gnpin" aria-hidden="true"><svg viewBox="0 0 44 60" aria-hidden="true"><circle cx="22" cy="19" r="17" fill="#5b5ff5" stroke="#fff" stroke-width="2.5"/><circle cx="22" cy="19" r="6.5" fill="#fff"/><rect x="20.8" y="36" width="2.4" height="22" rx="1.2" fill="#3b3f63"/></svg><i></i></div>
@@ -835,7 +874,7 @@ return new Promise(function(r){res=r})}})();
 <div class="idr"><label id="idRL" for="idR">شعاع (متر):</label><input type="number" id="idR" value="100" min="0" step="any" inputmode="decimal"></div>
 <div id="idHint" style="font-size:12px;color:#555;margin:6px 0 4px"></div>
 <div id="idSt" style="font-size:13px;margin:2px 0"></div>
-<div class="bgrid c2"><button class="btn full" id="idRun">🎯 شناسایی عوارض</button><button class="btn g" id="idPick">📍 انتخاب از نقشه</button><button class="btn g" id="idMe">نقطه = موقعیت من</button><button class="btn g" id="idUndo">↩ برگشت</button><button class="btn r" id="idClr">🗑 پاک</button></div>
+<div class="bgrid c2"><button class="btn g" id="idPick">📍 انتخاب از نقشه</button><button class="btn g" id="idMe">نقطه = موقعیت من</button><button class="btn g" id="idUndo">↩ برگشت</button><button class="btn r" id="idClr">🗑 پاک</button><button class="btn full" id="idRun">🎯 شناسایی عوارض</button></div>
 <div id="idRes"></div>
 </div>
 <div id="idPaneSel" hidden>
@@ -989,7 +1028,7 @@ return new Promise(function(r){res=r})}})();
 <div id="rtInfo" style="font-size:14px;margin-top:4px"></div></div>
 
 <div id="pv" style="display:none;position:fixed;inset:0;z-index:2000;background:#000;touch-action:none">
-<div id="pvTop"><button class="btn r" id="pvX">✕ خروج</button><span id="pvCap" style="flex:1;text-align:center;font-size:13px"></span><span id="pvN" style="font-size:12px"></span></div>
+<div id="pvTop"><button class="btn r" id="pvX">✕ خروج</button><button type="button" id="pvDl">⬇ دانلود</button><span id="pvCap" style="flex:1;text-align:center;font-size:13px"></span><span id="pvN" style="font-size:12px"></span></div>
 <div id="pvBox" style="position:absolute;inset:0;overflow:hidden;touch-action:none"><img id="pvImg" alt="" draggable="false" style="position:absolute;top:0;left:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;visibility:hidden"></div>
 <button id="pvPrev" aria-label="قبلی">›</button><button id="pvNext" aria-label="بعدی">‹</button>
 </div>
@@ -1230,7 +1269,7 @@ return new Promise(function(r){res=r})}})();
 .tpRow .nwb{flex:none;white-space:nowrap}
 .tpLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:6px 0}.tpLegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:4px;vertical-align:-1px}
 .nwnum{background:#ffd600!important;border:2px solid #212121!important;color:#000!important;font-weight:800;border-radius:50%;padding:0 6px!important;box-shadow:none!important}.nwnum:before{display:none!important}
-/* ===== v02.01.01: بازخورد لمس — برجستگی/تورفتگی و تغییر رنگ هنگام کلیک روی همه‌ی دکمه‌ها ===== */
+/* ===== v02.01.02: بازخورد لمس — برجستگی/تورفتگی و تغییر رنگ هنگام کلیک روی همه‌ی دکمه‌ها ===== */
 button,.tile,.btn,[role=button],summary,.leaflet-bar a,.leaflet-control a{-webkit-tap-highlight-color:rgba(32,150,120,.25);touch-action:manipulation;transition:transform .09s ease,box-shadow .09s ease,filter .09s ease,background-color .09s ease}
 button:not(:disabled):not(.pr-off),.tile,.btn,[role=button],summary,.leaflet-bar a{box-shadow:0 1px 2px rgba(0,0,0,.12)}
 button:not(:disabled):active,.tile:active,.btn:active,[role=button]:active,summary:active,.leaflet-bar a:active,.pressing{transform:scale(.95)!important;filter:brightness(.86) saturate(1.15);box-shadow:inset 0 3px 7px rgba(0,0,0,.28)!important}
@@ -2649,7 +2688,7 @@ function editForm(L_,f){
  const d=document.createElement('div'),p=f.properties=f.properties||{},inputs=[];
  const atr=ed.active&&ed.mode==='attr';d.innerHTML='<b>ویرایش مشخصات'+(atr?' — '+esc(L_.name):'')+'</b>';
  const css='width:100%;padding:8px;border:1px solid #cfd9d3;border-radius:8px;font:inherit;direction:rtl';
- Object.keys(p).filter(k=>!isImg(p[k])&&!UKEYS.includes(k)&&(p[k]===null||typeof p[k]!=='object')).forEach(k=>{
+ Object.keys(p).filter(k=>!isImg(p[k])&&!UKEYS.includes(k)&&!mkLockedKey(L_,k)&&(p[k]===null||typeof p[k]!=='object')).forEach(k=>{
   const r=document.createElement('div');r.style.margin='6px 0';
   r.innerHTML=`<div style="font-size:12px;color:#1f6f5c;font-weight:700">${esc(k)}</div>`;
   const sp=mkColSpec(L_,k),i=mkBuildInput(sp,p[k]==null?'':p[k]);r.firstChild.insertAdjacentHTML('beforeend',' <small style="color:#7a8a83;font-weight:400">('+mkTypeName(sp)+')</small>');r.appendChild(i.el);d.appendChild(r);inputs.push([k,i])});
@@ -2678,7 +2717,7 @@ function editModal(L_,f){
  const nm=String(p['نام']||p['name']||p['Name']||'');
  bx.innerHTML='<div id="emHd"><b>ویرایش مشخصات</b><span>'+esc(L_.name)+(nm?' — '+esc(nm):'')+'</span></div>';
  const bd=document.createElement('div');bd.id='emBd';bx.appendChild(bd);
- const keys=Object.keys(p).filter(k=>!isImg(p[k])&&!UKEYS.includes(k)&&(p[k]===null||typeof p[k]!=='object'));
+ const keys=Object.keys(p).filter(k=>!isImg(p[k])&&!UKEYS.includes(k)&&!mkLockedKey(L_,k)&&(p[k]===null||typeof p[k]!=='object'));
  keys.forEach(k=>{
   const r=document.createElement('label');r.className='emF';
   r.innerHTML='<span class="emK"><span>'+esc(k)+'</span>'+(mkColDeletable(L_,k)?'<button type="button" class="emDel" title="حذف این ستون از لایه" aria-label="حذف ستون '+esc(k)+'">🗑 حذف ستون</button>':'')+'</span>';
@@ -2741,6 +2780,7 @@ function popEl(L_,f){
   if(p['عکس'])mk('حذف عکس','r',async()=>{const fx=await userFix(true);if(!fx)return;delete f.properties['عکس'];applyStamp(f,fx,'ویرایش');rebuild(L_);reopen(L_,f)});
   mk('ویرایش مشخصات','',()=>{map.closePopup();editModal(L_,f)})}
  if(L_.user||mkIsCreated(f))mk('حذف','r',async()=>{if(await dlg(mkIsCreated(f)?'این عارضه‌ی ثبت‌شده در برنامه حذف شود؟ (فقط عوارض ایجادشده قابل حذف‌اند؛ داده‌ی اصلی لایه حذف نمی‌شود)':'این نشانگر حذف شود؟')){if(mkIsCreated(f))mkRemoveCreated(L_,f);else{L_.geo.features=L_.geo.features.filter(k=>k!==f);rebuild(L_)}map.closePopup()}});
+ {const bs=[...d.children].filter(x=>x.tagName==='BUTTON');if(bs.length){const g=document.createElement('div');g.className='pbgrid';bs.forEach(b=>{b.style.margin='';g.appendChild(b)});d.appendChild(g)}}
  return d}
 /* ---------- Symbology: color a layer by the unique values of one attribute column ---------- */
 const SYM_PAL=['#e6194b','#3cb44b','#4363d8','#f58231','#911eb4','#46f0f0','#f032e6','#bcf60c','#008080','#9a6324','#800000','#000075','#808000','#ffd8b1','#aaffc3'];
@@ -3681,7 +3721,7 @@ function idDraw(skipMk){
    if(isFinite(r)&&r>0)L.circle(P[0],{radius:r,color:col,weight:2,dashArray:'6 6',fillColor:col,fillOpacity:.1,interactive:false}).addTo(idm.grp);
    if(!idm.mk){idm.mk=L.marker(P[0],{draggable:true,icon:L.divIcon({className:'',html:'<div class="gnpin gnpin-m">'+GN_PIN+'</div>',iconSize:[1,1],iconAnchor:[0,0]})}).addTo(map);
      {const pin=()=>idm.mk&&idm.mk.getElement()&&idm.mk.getElement().querySelector('.gnpin'),drop=q=>{if(q){q.classList.remove('lift');q.classList.add('drop');setTimeout(()=>q.classList.remove('drop'),450)}};
-      setTimeout(()=>drop(pin()),0);idm.mk.on('dragstart',()=>{const q=pin();if(q){q.classList.remove('drop');q.classList.add('lift')}});idm.mk.on('dragend',()=>{idm.dragT=Date.now();drop(pin())})}
+      setTimeout(()=>drop(pin()),0);idm.mk.on('dragstart',()=>{idm.dragging=true;const q=pin();if(q){q.classList.remove('drop');q.classList.add('lift')}});idm.mk.on('dragend',()=>{idm.dragT=Date.now();setTimeout(()=>{idm.dragging=false},700);drop(pin())})}
     idm.mk.on('drag',e=>{idm.dragT=Date.now();idm.pts[0]=e.target.getLatLng();idDraw(true)})}
    else if(!skipMk)idm.mk.setLatLng(P[0])}
   else if(idm.mk){map.removeLayer(idm.mk);idm.mk=null}}
@@ -3701,14 +3741,14 @@ function idVmSync(skip){
   idVmClear();
   P.forEach((p,i)=>{const m=L.marker(p,{draggable:true,icon:L.divIcon({className:'',html:'<div class="idv"></div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:500}).addTo(map);
    const dv=()=>m.getElement()&&m.getElement().firstChild;
-   m.on('dragstart',()=>{const d=dv();if(d)d.classList.add('lift')});
+   m.on('dragstart',()=>{idm.dragging=true});
    m.on('drag',e=>{idm.dragT=Date.now();if(idm.phase!=='draw')return;idm.pts[i]=e.target.getLatLng();idDraw(true)});
-   m.on('dragend',()=>{idm.dragT=Date.now();const d=dv();if(d)d.classList.remove('lift')});
+   m.on('dragend',()=>{idm.dragT=Date.now();setTimeout(()=>{idm.dragging=false},700)});
    idm.vm.push(m)})}
  else if(!skip)idm.vm.forEach((m,i)=>m.setLatLng(P[i]));
  idm.vm.forEach(m=>{try{m.dragging[idm.phase==='draw'?'enable':'disable']()}catch(e){}})}
 
-function idClick(ll){if(idm.phase!=='draw')return;if(idm.dragT&&Date.now()-idm.dragT<450)return;if(idm.tool==='point')idm.pts=[ll];else idm.pts.push(ll);idDraw()}
+function idClick(ll){if(idm.phase!=='draw')return;if(idm.dragging||(idm.dragT&&Date.now()-idm.dragT<700))return;if(idm.tool==='point')idm.pts=[ll];else idm.pts.push(ll);idDraw()}
 $('idTool').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t!==idm.tool)idTool(b.dataset.t)};
 $('idR').oninput=()=>{if(idm.phase==='draw')idDraw()};
 $('idUndo').onclick=()=>{if(idm.phase!=='draw')return toast('برای رسم جدید «پاک» را بزنید');idm.pts.pop();idDraw()};
@@ -4105,7 +4145,7 @@ const mkEligible=kind=>layers.filter(l=>!l.res&&!l.virt&&!l.name.endsWith(ADD_SU
 function mkTgtLayer(){const e=$('mkTgt');if(!e||!e.value)return null;return layers.find(l=>String(l.id)===e.value)||null}
 const mkAddedOf=T=>layers.find(l=>l.name===T.name+ADD_SUF);
 const mkAllFeats=T=>{const A=mkAddedOf(T);return(T.geo.features||[]).concat(A?A.geo.features:[])};
-/* ---- v02.01.01: تشخیص نوع و گروه‌بندی مقدارهای هر ستون (حداکثر ۲۰ مقدار) + ورودی تایپ‌دار برای فرم نشانگر و ویرایش ---- */
+/* ---- v02.01.02: تشخیص نوع و گروه‌بندی مقدارهای هر ستون (حداکثر ۲۰ مقدار) + ورودی تایپ‌دار برای فرم نشانگر و ویرایش ---- */
 const GN_PIN='<svg viewBox="0 0 44 60" aria-hidden="true"><circle cx="22" cy="19" r="17" fill="#5b5ff5" stroke="#fff" stroke-width="2.5"/><circle cx="22" cy="19" r="6.5" fill="#fff"/><rect x="20.8" y="36" width="2.4" height="22" rx="1.2" fill="#3b3f63"/></svg><i></i>';
 const MK_IDLIKE=/(^|[_\s-])(id|uid|code|no|num|number|seq)$|^(id|code)(?![a-z])|شماره|کد|ردیف/i;
 const MK_DATE_RX=/^\d{3,4}[-\/.]\d{1,2}[-\/.]\d{1,2}/;
@@ -4369,9 +4409,9 @@ function mkDlgClose(){
 {const s0=setMk;setMk=function(on){const r=s0.apply(this,arguments);if(!on)mkDlgClose();return r}}
 
 
-/* ---------- گروه‌بندی لایه‌ها (درختی، با کشیدن و رها کردن) + انتخاب و حذف گروهی ---------- */
-const GNG_LS='webgis_groups';
-let GNG={groups:[]},gnBatch=false,gnDirty=false,gngNewOpen=false;
+/* ---------- گروه‌بندی لایه‌ها (درختی، + / − ، کشیدن و رها کردن، انتقال با دکمه‌ی ➕) + انتخاب و حذف گروهی ---------- */
+const GNG_LS='webgis_groups',GSYM_OPEN='➖',GSYM_CLOSED='➕';
+let GNG={groups:[]},gnBatch=false,gnDirty=false,gngNewOpen=false,gngOpenId=null;
 try{const s=JSON.parse(localStorage.getItem(GNG_LS)||'null');if(s&&Array.isArray(s.groups))GNG.groups=s.groups.filter(g=>g&&g.id&&g.name)}catch(e){}
 const gngSave=()=>{try{localStorage.setItem(GNG_LS,JSON.stringify(GNG))}catch(e){}};
 const gngOf=L_=>L_.group&&GNG.groups.find(g=>g.id===L_.group)||null;
@@ -4379,6 +4419,42 @@ const gngSet=(L_,on)=>{const has=map.hasLayer(L_.lyr);if(on&&!has)L_.lyr.addTo(m
 function gngBatch(fn){gnBatch=true;try{fn()}finally{gnBatch=false}gnDirty=false;renderList()}
 function gngAssign(L_,gid){if(gid&&!GNG.groups.some(g=>g.id===gid))gid=null;L_.group=gid||null;const g=gid&&GNG.groups.find(x=>x.id===gid);if(g)g.open=true;gngSave();saveL(L_);renderList()}
 function gngTri(arr){const n=arr.filter(l=>l.on).length;return n===0?0:n===arr.length?2:1}
+/* باز و بسته کردن گروه: فقط همان گروه در هر دو نما (فهرست و کنترل نقشه) به‌روز می‌شود؛ هیچ نمایی دوباره ساخته نمی‌شود */
+function gngSyncOpen(g){document.querySelectorAll('[data-gid="'+g.id+'"]').forEach(box=>{const tg=box.querySelector('.gng-tg,.gnct-tg'),bd=box.querySelector('.gng-bd,.gnct-bd');if(tg)tg.textContent=g.open?GSYM_OPEN:GSYM_CLOSED;if(bd)bd.hidden=!g.open})}
+function gngToggleGroup(g,e){if(e){e.stopPropagation();e.preventDefault()}g.open=!g.open;gngSave();gngSyncOpen(g)}
+/* انتقال با دکمه‌ی ➕ کنار هر لایه */
+function gngMoveDlg(L_){
+ const old=document.getElementById('gngMv');if(old)old.remove();
+ const bg=document.createElement('div');bg.id='gngMv';bg.className='gnpd';
+ const cur=L_.group||'';
+ const items=GNG.groups.map(g=>'<button type="button" class="btn'+(cur===g.id?'':' g')+'" data-g="'+esc(g.id)+'"'+(cur===g.id?' disabled':'')+'>📁 '+esc(g.name)+' ('+layers.filter(l=>l.group===g.id).length+')'+(cur===g.id?' ✓':'')+'</button>').join('');
+ bg.innerHTML='<div class="gnpd-c" role="dialog" aria-modal="true"><div class="gnpd-h"><b>انتقال «'+esc(L_.name)+'» به کدام گروه؟</b><button type="button" class="gnpd-x" aria-label="انصراف">✕</button></div><div class="gnpd-b">'
+  +(GNG.groups.length?'<div class="gng-pick">'+items+(cur?'<button type="button" class="btn r" data-g="">↩ بدون گروه</button>':'')+'</div>':'<div class="gng-empty">هنوز گروهی ساخته نشده است. ابتدا از دکمه‌ی «📁 گروه‌بندی» یک گروه بسازید.</div>')
+  +'</div><div class="gnpd-f one"><button type="button" class="btn g gnpd-no">انصراف</button></div></div>';
+ document.body.appendChild(bg);const close=()=>bg.remove();
+ bg.querySelector('.gnpd-x').onclick=bg.querySelector('.gnpd-no').onclick=close;bg.addEventListener('click',e=>{if(e.target===bg)close()});
+ bg.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const gid=b.dataset.g||null;close();gngAssign(L_,gid);const g=GNG.groups.find(x=>x.id===gid);toast(g?'«'+L_.name+'» به گروه «'+g.name+'» منتقل شد':'«'+L_.name+'» از گروه خارج شد')})}
+/* رنگ‌بندی و لیبل: کادر بازشونده با تأیید و انصراف (تغییرات زنده دیده می‌شوند؛ انصراف به حالت قبل برمی‌گرداند) */
+function gngPanelDlg(L_,kind){
+ const old=document.getElementById('gngPd');if(old)old.remove();
+ const cl=x=>x?JSON.parse(JSON.stringify(x)):null,snap={sym:cl(L_.sym),lab:cl(L_.lab)};
+ const bg=document.createElement('div');bg.id='gngPd';bg.className='gnpd';
+ bg.innerHTML='<div class="gnpd-c" role="dialog" aria-modal="true"><div class="gnpd-h"><b></b><button type="button" class="gnpd-x" aria-label="انصراف">✕</button></div><div class="gnpd-b"></div><div class="gnpd-f"><button type="button" class="btn gnpd-ok">✔ تأیید</button><button type="button" class="btn g gnpd-no">انصراف</button></div></div>';
+ bg.querySelector('b').textContent=(kind==='sym'?'🎨 رنگ‌بندی':'🏷 لیبل')+' — '+L_.name;
+ const body=bg.querySelector('.gnpd-b');document.body.appendChild(bg);
+ let done=false;const obs=new MutationObserver(()=>{if(body.hidden)ok()});obs.observe(body,{attributes:true,attributeFilter:['hidden']});
+ const close=()=>{done=true;obs.disconnect();bg.remove()};
+ const ok=()=>{if(done)return;close();try{saveL(L_)}catch(e){}renderList()};
+ const no=()=>{if(done)return;close();L_.sym=snap.sym;L_.lab=snap.lab;try{restyle(L_)}catch(e){}try{labApply(L_)}catch(e){}try{saveL(L_)}catch(e){}renderList()};
+ bg.querySelector('.gnpd-ok').onclick=ok;bg.querySelector('.gnpd-no').onclick=no;bg.querySelector('.gnpd-x').onclick=no;
+ if(kind==='sym')symPanel(L_,body);else labPanel(L_,body)}
+/* نوار ثابت گروه‌ها بالای کادر هنگام کشیدن: برای رها کردن، لازم نیست صفحه پیمایش شود */
+function gngStripShow(sheet){
+ gngStripHide();if(!sheet)return;const r=sheet.getBoundingClientRect(),s=document.createElement('div');s.id='gngStrip';
+ s.style.cssText='left:'+(r.left+8)+'px;width:'+(r.width-16)+'px;top:'+(r.top+8)+'px';
+ s.innerHTML='<div class="gng-st-t">برای انتقال، لایه را روی یک گروه رها کنید</div>'+GNG.groups.map(g=>'<div class="gng-chip" data-drop="'+esc(g.id)+'">📁 '+esc(g.name)+'</div>').join('')+'<div class="gng-chip gng-chip0" data-drop="">↩ بدون گروه</div>';
+ document.body.appendChild(s)}
+function gngStripHide(){const s=document.getElementById('gngStrip');if(s)s.remove()}
 function gngDragInit(grip,card,L_){
  grip.style.touchAction='none';
  grip.addEventListener('pointerdown',e=>{
@@ -4386,10 +4462,10 @@ function gngDragInit(grip,card,L_){
   const sx=e.clientX,sy=e.clientY,sheet=card.closest('.sheet');let ghost=null,over=null,moved=false,raf=0;
   try{grip.setPointerCapture(e.pointerId)}catch(_){}
   const target=ev=>{const el=document.elementFromPoint(ev.clientX,ev.clientY);return el&&el.closest('[data-drop]')};
-  const scroll=ev=>{if(!sheet)return;const r=sheet.getBoundingClientRect();let d=0;if(ev.clientY<r.top+50)d=-14;else if(ev.clientY>r.bottom-50)d=14;if(d){sheet.scrollTop+=d;raf=requestAnimationFrame(()=>scroll(ev))}};
+  const scroll=ev=>{if(!sheet)return;const r=sheet.getBoundingClientRect();let d=0;if(ev.clientY<r.top+110)d=-14;else if(ev.clientY>r.bottom-50)d=14;if(d){sheet.scrollTop+=d;raf=requestAnimationFrame(()=>scroll(ev))}};
   const mv=ev=>{
    if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<7)return;
-   if(!moved){moved=true;ghost=document.createElement('div');ghost.className='gng-ghost';ghost.textContent='⠿ '+L_.name;document.body.appendChild(ghost);card.classList.add('gng-drag');$('layList').classList.add('gng-compact')}
+   if(!moved){moved=true;ghost=document.createElement('div');ghost.className='gng-ghost';ghost.textContent='⠿ '+L_.name;document.body.appendChild(ghost);card.classList.add('gng-drag');$('layList').classList.add('gng-compact');gngStripShow(sheet)}
    ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
    const t=target(ev);if(over&&over!==t)over.classList.remove('gng-over');over=t;if(t)t.classList.add('gng-over');
    cancelAnimationFrame(raf);scroll(ev)};
@@ -4397,14 +4473,14 @@ function gngDragInit(grip,card,L_){
    grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up);grip.removeEventListener('pointercancel',up);cancelAnimationFrame(raf);
    try{grip.releasePointerCapture(e.pointerId)}catch(_){}
    const t=moved?target(ev):null;
-   if(ghost)ghost.remove();card.classList.remove('gng-drag');$('layList').classList.remove('gng-compact');if(over)over.classList.remove('gng-over');
+   if(ghost)ghost.remove();gngStripHide();card.classList.remove('gng-drag');$('layList').classList.remove('gng-compact');if(over)over.classList.remove('gng-over');
    if(moved&&t&&ev.type==='pointerup'){const gid=t.dataset.drop||null;if((L_.group||null)!==gid)gngAssign(L_,gid);else renderList()}};
   grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up);grip.addEventListener('pointercancel',up)})}
 function gngToolbar(el){
  const bar=document.createElement('div');bar.className='gng-bar';
  const all=layers.length&&layers.every(l=>l.on),some=layers.some(l=>l.on);
  bar.innerHTML='<div class="gng-r1"><label class="gng-all"><input type="checkbox" id="gngAll"> همه لایه‌ها</label><button type="button" class="btn r gng-del" id="gngDel">🗑 حذف</button><button type="button" class="btn g gng-nb" id="gngNew">📁 گروه‌بندی</button></div>'
-  +'<div class="gng-new" id="gngNewRow" '+(gngNewOpen?'':'hidden')+'><input type="text" id="gngName" placeholder="نام گروه جدید"><button type="button" class="btn" id="gngMk">➕ ایجاد گروه</button><div class="gng-hint">لایه را با دسته‌ی ⠿ بگیرید، روی گروه بکشید و رها کنید. گروه‌ها در فهرست و در کنترل لایه‌ی نقشه به‌صورت درختی باز و بسته می‌شوند.</div></div>';
+  +'<div class="gng-new" id="gngNewRow" '+(gngNewOpen?'':'hidden')+'><input type="text" id="gngName" placeholder="نام گروه جدید"><button type="button" class="btn" id="gngMk">➕ ایجاد گروه</button><div class="gng-hint">لایه را با دسته‌ی ⠿ بگیرید و روی گروه رها کنید، یا با دکمه‌ی ➕ کنار نام لایه گروه را انتخاب کنید. گروه‌ها در فهرست و در کنترل لایه‌ی نقشه به‌صورت درختی با ➕ / ➖ باز و بسته می‌شوند.</div></div>';
  el.appendChild(bar);
  const cb=bar.querySelector('#gngAll');cb.checked=!!all;cb.indeterminate=!!some&&!all;
  cb.onchange=()=>{const on=cb.checked;gngBatch(()=>layers.slice().forEach(l=>gngSet(l,on)))};
@@ -4420,14 +4496,14 @@ function gngToolbar(el){
   GNG.groups.push({id:'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:v,open:true});gngSave();renderList()};
  bar.querySelector('#gngMk').onclick=mk;nm.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();mk()}}}
 function gngGroupBox(g,items,cardOf){
- const box=document.createElement('div');box.className='gng-g'+(g.open?' open':'');
+ const box=document.createElement('div');box.className='gng-g';box.dataset.gid=g.id;
  const tri=gngTri(items),hd=document.createElement('div');hd.className='gng-hd';hd.dataset.drop=g.id;
- hd.innerHTML='<button type="button" class="gng-tg" aria-label="باز و بسته">'+(g.open?'▾':'▸')+'</button><input type="checkbox" class="gng-cb" aria-label="نمایش گروه"><b class="gng-nm"></b><span class="gng-n">('+items.length+')</span><button type="button" class="gng-ic gng-rn" title="تغییر نام">✎</button><button type="button" class="gng-ic gng-rm" title="حذف گروه (لایه‌ها بیرون می‌آیند)">🗑</button>';
+ hd.innerHTML='<button type="button" class="gng-tg" aria-label="باز و بسته">'+(g.open?GSYM_OPEN:GSYM_CLOSED)+'</button><input type="checkbox" class="gng-cb" aria-label="نمایش گروه"><b class="gng-nm"></b><span class="gng-n">('+items.length+')</span><button type="button" class="gng-ic gng-rn" title="تغییر نام">✎</button><button type="button" class="gng-ic gng-rm" title="حذف گروه (لایه‌ها بیرون می‌آیند)">🗑</button>';
  hd.querySelector('.gng-nm').textContent=g.name;
  const cb=hd.querySelector('.gng-cb');cb.checked=tri===2;cb.indeterminate=tri===1;cb.disabled=!items.length;
  cb.onchange=()=>{const on=cb.checked;gngBatch(()=>items.forEach(l=>gngSet(l,on)))};
- hd.querySelector('.gng-tg').onclick=()=>{g.open=!g.open;gngSave();renderList()};
- hd.querySelector('.gng-nm').onclick=()=>{g.open=!g.open;gngSave();renderList()};
+ hd.querySelector('.gng-tg').onclick=e=>gngToggleGroup(g,e);
+ hd.querySelector('.gng-nm').onclick=e=>gngToggleGroup(g,e);
  hd.querySelector('.gng-rn').onclick=()=>{
   const nm=hd.querySelector('.gng-nm'),inp=document.createElement('input');inp.type='text';inp.value=g.name;inp.className='gng-ed';nm.replaceWith(inp);inp.focus();inp.select();
   const ok=()=>{const v=inp.value.trim();if(v&&!GNG.groups.some(x=>x!==g&&x.name===v))g.name=v;gngSave();renderList()};
@@ -4438,13 +4514,34 @@ function gngGroupBox(g,items,cardOf){
  const body=document.createElement('div');body.className='gng-bd';body.dataset.drop=g.id;body.hidden=!g.open;
  if(!items.length){const e=document.createElement('div');e.className='gng-empty';e.textContent='لایه‌ای را اینجا رها کنید';body.appendChild(e)}
  items.forEach(l=>body.appendChild(cardOf(l)));box.appendChild(hd);box.appendChild(body);return box}
+/* کارت لایه: ابتدا فقط عنوان، تعداد و تیک نمایش؛ با انتخاب لایه گزینه‌ها باز می‌شوند */
+function gngOpenCardSet(id){
+ gngOpenId=gngOpenId===id?null:id;
+ document.querySelectorAll('#layList .lay').forEach(c=>{if(!c._L)return;const o=gngOpenId===c._L.id;const ob=c.querySelector('.gng-opts');if(ob)ob.hidden=!o;const b=c.querySelector('.gng-ob');if(b)b.textContent=o?'▴ بستن گزینه‌ها':'⚙ گزینه‌ها';c.classList.toggle('gng-sel',o)});
+ const c=[...document.querySelectorAll('#layList .lay')].find(x=>x._L&&x._L.id===gngOpenId);if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function gngCard(card,L_){
+ if(card.querySelector('.gng-head'))return;
+ const kids=[...card.children],b=kids[0],row1=kids[2];
+ if(!b||!row1||!row1.classList.contains('row'))return;
+ const grip=document.createElement('span');grip.className='gng-grip';grip.title='بکشید و روی گروه رها کنید';grip.textContent='⠿';
+ const add=document.createElement('button');add.type='button';add.className='gng-add';add.title='افزودن به گروه';add.setAttribute('aria-label','افزودن به گروه');add.textContent='➕';
+ b.prepend(add);b.prepend(grip);gngDragInit(grip,card,L_);add.onclick=e=>{e.stopPropagation();gngMoveDlg(L_)};
+ const head=document.createElement('div');head.className='gng-head';
+ const vis=row1.querySelector('label');if(vis)head.appendChild(vis);
+ const ob=document.createElement('button');ob.type='button';ob.className='gng-ob';head.appendChild(ob);
+ const opts=document.createElement('div');opts.className='gng-opts';kids.slice(2).forEach(k=>opts.appendChild(k));
+ card.appendChild(head);card.appendChild(opts);
+ const o=gngOpenId===L_.id;opts.hidden=!o;ob.textContent=o?'▴ بستن گزینه‌ها':'⚙ گزینه‌ها';card.classList.toggle('gng-sel',o);
+ ob.onclick=()=>gngOpenCardSet(L_.id);
+ const nm=b;nm.addEventListener('click',e=>{if(e.target.closest('.gng-grip,.gng-add'))return;gngOpenCardSet(L_.id)});
+ const sb=opts.querySelector('.symb'),lb=opts.querySelector('.labb');
+ if(sb)sb.onclick=()=>gngPanelDlg(L_,'sym');
+ if(lb)lb.onclick=()=>gngPanelDlg(L_,'lab')}
 function gngUI(){
  const el=$('layList');if(!el||!layers.length)return;
  const cards=[...el.children].filter(c=>c.classList&&c.classList.contains('lay'));
  if(cards.length!==layers.length)return;
- const byId=new Map();layers.forEach((L_,i)=>{byId.set(L_.id,cards[i]);cards[i]._L=L_;
-  const b=cards[i].querySelector(':scope>b');
-  if(b&&!b.querySelector('.gng-grip')){const g=document.createElement('span');g.className='gng-grip';g.title='بکشید و روی گروه رها کنید';g.textContent='⠿';b.prepend(g);gngDragInit(g,cards[i],L_)}});
+ const byId=new Map();layers.forEach((L_,i)=>{byId.set(L_.id,cards[i]);cards[i]._L=L_;gngCard(cards[i],L_)});
  const cardOf=l=>byId.get(l.id);
  el.innerHTML='';gngToolbar(el);
  GNG.groups.forEach(g=>el.appendChild(gngGroupBox(g,layers.filter(l=>l.group===g.id),cardOf)));
@@ -4464,18 +4561,19 @@ function gngCtlTree(){
  [...box.querySelectorAll(':scope>label')].forEach(lb=>{const inp=lb.querySelector('input.leaflet-control-layers-selector'),L_=inp&&layers.find(l=>l.lyr&&L.stamp(l.lyr)===inp.layerId);
   if(L_&&gngOf(L_)){const a=byG.get(L_.group)||[];a.push([lb,L_]);byG.set(L_.group,a)}});
  GNG.groups.forEach(g=>{const arr=byG.get(g.id);if(!arr||!arr.length)return;
-  const w=document.createElement('div');w.className='gnct-g';
+  const w=document.createElement('div');w.className='gnct-g';w.dataset.gid=g.id;
   const hd=document.createElement('div');hd.className='gnct-hd';
-  hd.innerHTML='<span class="gnct-tg">'+(g.open?'▾':'▸')+'</span><input type="checkbox" class="gnct-cb"><b></b><span class="gnct-n">('+arr.length+')</span>';
+  hd.innerHTML='<span class="gnct-tg">'+(g.open?GSYM_OPEN:GSYM_CLOSED)+'</span><input type="checkbox" class="gnct-cb"><b></b><span class="gnct-n">('+arr.length+')</span>';
   hd.querySelector('b').textContent=g.name;
   const cb=hd.querySelector('.gnct-cb'),items=arr.map(x=>x[1]),tri=gngTri(items);cb.checked=tri===2;cb.indeterminate=tri===1;
   cb.onclick=e=>e.stopPropagation();cb.onchange=()=>{const on=cb.checked;gngBatch(()=>items.forEach(l=>gngSet(l,on)))};
-  hd.onclick=e=>{if(e.target===cb)return;g.open=!g.open;gngSave();renderList()};
+  hd.onclick=e=>{if(e.target===cb)return;gngToggleGroup(g,e)};
   const bd=document.createElement('div');bd.className='gnct-bd';bd.hidden=!g.open;
   arr.forEach(([lb])=>{bd.appendChild(lb);const i=lb.querySelector('input');if(i)i.addEventListener('change',()=>setTimeout(()=>{const t=gngTri(items);cb.checked=t===2;cb.indeterminate=t===1},0))});
   w.appendChild(hd);w.appendChild(bd);box.appendChild(w)})}
 {const u=ctl._update;ctl._update=function(){const r=u.apply(this,arguments);try{gngCtlTree()}catch(e){}return r}}
 renderList();
+function mkLockedKey(L_,k){return DATE_KEYS.includes(k)||k==='کد دستگاه'||/^AUTO_DATE$/i.test(k)||(((L_.schema&&L_.schema.f)||{})[k]||{}).auto==='date'}
 
 /* ---------- Custom columns for markers / polygons ---------- */
 const MK_RES=['نام','توضیحات','طول (متر)','مساحت (متر مربع)','محیط (متر)','تاریخ شمسی','زمان','عکس','کد','کد دستگاه'];
@@ -6865,13 +6963,13 @@ function uiBuild(){
  ['bR','bE','bNet','bS','bB','bT','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bPx'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-/* v02.01.01: کلاس موقت «pressing» تا لمس‌های خیلی سریع هم دیده شوند (iOS/Android) */
+/* v02.01.02: کلاس موقت «pressing» تا لمس‌های خیلی سریع هم دیده شوند (iOS/Android) */
 (function(){const SEL='button,.tile,.btn,[role=button],summary,.leaflet-bar a';let cur=null,tm=0;
  document.addEventListener('pointerdown',e=>{const t=e.target&&e.target.closest&&e.target.closest(SEL);if(!t||t.disabled)return;if(cur&&cur!==t)cur.classList.remove('pressing');cur=t;clearTimeout(tm);t.classList.add('pressing')},{passive:true,capture:true});
  const end=()=>{if(!cur)return;const t=cur;clearTimeout(tm);tm=setTimeout(()=>{t.classList.remove('pressing');if(cur===t)cur=null},170)};
  ['pointerup','pointercancel','pointerleave','dragstart'].forEach(ev=>document.addEventListener(ev,end,{passive:true,capture:true}));
  document.addEventListener('touchstart',function(){},{passive:true})})();
-const APP_VER='02.01.01'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='02.01.02'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);{const sv=document.getElementById('startupVer');if(sv)sv.textContent='نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -7324,6 +7422,10 @@ function pvClose(){
  pvHide();hsPop('pv')}
 document.addEventListener('keydown',e=>{if(pv.open&&e.key==='Escape')pvClose()});
 $('pvX').onclick=pvClose;
+$('pvDl').onclick=()=>{const im=$('pvImg');if(!im.naturalWidth)return toast('عکس هنوز بارگذاری نشده است');
+ try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
+  c.toBlob(b=>{if(!b)return toast('ذخیره‌ی عکس ممکن نشد');saveBlob(safeName(pv.cap||'photo')+'-'+stampNow()+'.jpg',b,['image/jpeg'],false)},'image/jpeg',0.95)}
+ catch(e){toast('ذخیره‌ی عکس ممکن نشد')}};
 $('pvPrev').onclick=()=>{pv.i=(pv.i-1+pv.list.length)%pv.list.length;pvLoad()};
 $('pvNext').onclick=()=>{pv.i=(pv.i+1)%pv.list.length;pvLoad()};
 {const box=$('pvBox'),dist=()=>{const a=[...pv.ptr.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
